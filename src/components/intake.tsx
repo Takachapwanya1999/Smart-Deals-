@@ -1,0 +1,202 @@
+"use client";
+import { useState } from "react";
+import Script from "next/script";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import { services, type Field } from "@/lib/catalogue";
+
+export function Input({ field, value }: { field: Field; value?: string }) {
+  return (
+    <label className="field">
+      {field.label}
+      {field.optional && " (optional)"}
+      {field.options ? (
+        <select
+          name={field.name}
+          defaultValue={value ?? ""}
+          required={!field.optional}
+        >
+          <option value="">Select an option</option>
+          {field.options.map((v) => (
+            <option key={v}>{v}</option>
+          ))}
+        </select>
+      ) : (
+        <input
+          name={field.name}
+          type={field.type ?? "text"}
+          defaultValue={value}
+          maxLength={600}
+          required={!field.optional}
+          step={
+            field.type === "number"
+              ? field.name === "travellers"
+                ? "1"
+                : "any"
+              : undefined
+          }
+          min={field.type === "number" ? "0.01" : undefined}
+        />
+      )}
+    </label>
+  );
+}
+export function Intake({
+  initial = "",
+  vehicle = "",
+}: {
+  initial?: string;
+  vehicle?: string;
+}) {
+  const [division, setDivision] = useState(
+    services.some((s) => s.id === initial) || initial === "general"
+      ? initial
+      : "",
+  );
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<{ reference?: string; error?: string }>(
+    {},
+  );
+  const service = services.find((s) => s.id === division);
+  const captcha = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  return (
+    <form
+      className="form panel"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        const value = (key: string) => String(form.get(key) ?? "");
+        setBusy(true);
+        setResult({});
+        try {
+          const response = await fetch("/api/enquiries", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              fullName: value("fullName"),
+              email: value("email"),
+              phone: value("phone"),
+              country: value("country"),
+              division,
+              method: value("method"),
+              notes: value("notes"),
+              consent: form.has("consent"),
+              website: value("website"),
+              captcha: value("cf-turnstile-response"),
+              details: Object.fromEntries(
+                (service?.fields ?? []).map((f) => [f.name, value(f.name)]),
+              ),
+            }),
+          });
+          setResult(await response.json());
+          if (!response.ok && captcha)
+            (
+              window as Window & { turnstile?: { reset: () => void } }
+            ).turnstile?.reset();
+        } catch {
+          setResult({
+            error: "We could not reach the server. Please try again.",
+          });
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      {result.reference ? (
+        <div className="notice" role="status">
+          <b>Enquiry received</b>
+          <p>
+            Your reference is <strong>{result.reference}</strong>. Keep it for
+            your records and to link the enquiry to your client portal account.
+          </p>
+        </div>
+      ) : (
+        <>
+          <label className="field">
+            Business division
+            <select
+              name="division"
+              required
+              value={division}
+              onChange={(event) => setDivision(event.target.value)}
+            >
+              <option value="">Choose a division</option>
+              {services.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+              <option value="general">General enquiry</option>
+            </select>
+          </label>
+          <div className="fields">
+            <Input field={{ name: "fullName", label: "Full name" }} />
+            <Input
+              field={{ name: "email", label: "Email address", type: "email" }}
+            />
+            <Input
+              field={{ name: "phone", label: "Telephone number", type: "tel" }}
+            />
+            <Input field={{ name: "country", label: "Country of residence" }} />
+          </div>
+          {service && (
+            <div className="fields" key={service.id}>
+              {service.fields.map((field) => (
+                <Input
+                  key={field.name}
+                  field={field}
+                  value={field.name === "vehicle" ? vehicle : undefined}
+                />
+              ))}
+            </div>
+          )}
+          <Input
+            field={{
+              name: "method",
+              label: "Preferred contact method",
+              options: ["Email", "Telephone", "WhatsApp"],
+            }}
+          />
+          <label className="field">
+            Additional information (optional)
+            <textarea name="notes" maxLength={3000} />
+          </label>
+          <label className="hp" aria-hidden="true">
+            Leave blank
+            <input name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+          <label className="check">
+            <input type="checkbox" name="consent" required />
+            <span>
+              I agree that Smart Deals Global may use the information I provide
+              to assess and respond to this request.
+            </span>
+          </label>
+          {captcha && (
+            <>
+              <Script
+                src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+                strategy="afterInteractive"
+              />
+              <div
+                className="cf-turnstile"
+                data-sitekey={captcha}
+                data-action="enquiry"
+              />
+            </>
+          )}
+          {result.error && (
+            <div role="alert" className="notice error">
+              {result.error}
+            </div>
+          )}
+          <div>
+            <Button disabled={busy}>
+              {busy ? "Submitting…" : "Submit enquiry"} <ArrowRight size={16} />
+            </Button>
+          </div>
+        </>
+      )}
+    </form>
+  );
+}
