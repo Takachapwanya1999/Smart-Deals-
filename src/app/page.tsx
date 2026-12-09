@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import {
   ArrowRight,
   ArrowDown,
@@ -14,7 +15,7 @@ import { ServiceCards } from "@/components/site";
 import { company, services } from "@/lib/catalogue";
 import { siteUrl } from "@/lib/brand";
 import { VehicleCards } from "@/components/vehicles";
-import { listVehicles } from "@/lib/db";
+import { configured, listVehicles } from "@/lib/db";
 import { WorldMap } from "@/components/world-map";
 export const metadata = { alternates: { canonical: "/" } };
 const benefits = [
@@ -32,6 +33,7 @@ const steps = [
   "Receive updates throughout the process",
 ];
 export default async function Home() {
+  if (configured()) await connection();
   const url = siteUrl()?.origin;
   const vehicles = await listVehicles(3);
   const organization = JSON.stringify({

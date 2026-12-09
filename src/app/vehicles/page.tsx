@@ -75,12 +75,12 @@ export default async function Marketplace({
           </form>
           <VehicleCards vehicles={vehicles} />
           <div className="actions">
-            {page > 1 && (
+            {vehicles && page > 1 && (
               <Link className="button blue" href={link(page - 1)}>
                 Previous page
               </Link>
             )}
-            {vehicles.length === 24 && (
+            {vehicles?.length === 24 && (
               <Link className="button blue" href={link(page + 1)}>
                 Next page
               </Link>

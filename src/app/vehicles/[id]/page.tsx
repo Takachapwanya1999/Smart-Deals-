@@ -107,7 +107,7 @@ export default async function VehiclePage({
               </div>
             </div>
           </div>
-          {related.length > 0 && (
+          {related && related.length > 0 && (
             <>
               <h2>Related vehicles</h2>
               <VehicleCards vehicles={related} />

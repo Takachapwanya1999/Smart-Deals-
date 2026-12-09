@@ -26,11 +26,13 @@ export function VehiclePhoto({ src, alt }: { src?: string; alt: string }) {
     </div>
   );
 }
-export function VehicleCards({ vehicles }: { vehicles: Vehicle[] }) {
-  if (!vehicles.length)
+export function VehicleCards({ vehicles }: { vehicles: Vehicle[] | null }) {
+  if (!vehicles?.length)
     return (
       <p className="empty">
-        No vehicle listings match this view.{" "}
+        {vehicles === null
+          ? "Vehicle listings are currently unavailable."
+          : "No vehicle listings match this view."}{" "}
         <Link className="text-link" href="/quote?division=vehicles">
           Request vehicle sourcing <ArrowRight size={15} />
         </Link>

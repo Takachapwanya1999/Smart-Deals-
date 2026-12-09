@@ -1,52 +1,35 @@
 import "server-only";
-import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
+import { createSessionClient, supabaseConfig } from "./supabase";
 
-export const configured = () =>
-  Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-  );
+export const configured = () => Boolean(supabaseConfig());
 export function publicDb() {
-  if (!configured()) return null;
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-    {
-      auth: { persistSession: false },
-      global: {
-        fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }),
-      },
+  const config = supabaseConfig();
+  if (!config) return null;
+  return createClient(config.url, config.key, {
+    auth: { persistSession: false },
+    global: {
+      fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }),
     },
-  );
+  });
 }
 export async function sessionDb() {
-  if (!configured()) return null;
+  const config = supabaseConfig();
+  if (!config) return null;
   const jar = await cookies();
-  return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-    {
-      cookieOptions: {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-      },
-      cookies: {
-        getAll: () => jar.getAll(),
-        setAll: (values) => {
-          try {
-            values.forEach(({ name, value, options }) =>
-              jar.set(name, value, options),
-            );
-          } catch {
-            /* Server Components cannot set response cookies. */
-          }
-        },
-      },
+  return createSessionClient(config, {
+    getAll: () => jar.getAll(),
+    setAll: (values) => {
+      try {
+        values.forEach(({ name, value, options }) =>
+          jar.set(name, value, options),
+        );
+      } catch {
+        /* Server Components cannot set response cookies. */
+      }
     },
-  );
+  });
 }
 export function serviceDb() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -108,7 +91,10 @@ export async function listVehicles(
     .order("created_at", { ascending: false })
     .order("id")
     .limit(limit);
-  if (error) throw new Error("Vehicle listings could not be loaded.");
+  if (error) {
+    console.error("Vehicle inventory query failed", { code: error.code });
+    return null;
+  }
   return (data ?? []) as Vehicle[];
 }
 export async function readSettings() {
