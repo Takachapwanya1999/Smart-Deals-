@@ -8,7 +8,7 @@ export function WorldMap() {
       aria-label="Illustrative world map with international connections"
     >
       <Image
-        src="/assets/world-map.webp"
+        src="/assets/world-map.svg"
         alt=""
         width={720}
         height={360}

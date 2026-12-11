@@ -1,48 +1,42 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import {
-  ArrowRight,
   ArrowDown,
+  ArrowRight,
   CircleCheck,
   Globe2,
-  Network,
-  Headphones,
-  MessageSquare,
-  ShieldCheck,
-  Fingerprint,
+  Plane,
+  PackageCheck,
 } from "lucide-react";
-import { ServiceCards } from "@/components/site";
+import { ServiceExplorer } from "@/components/service-explorer";
+import { VehicleCards } from "@/components/vehicles";
+import { WorldMap } from "@/components/world-map";
+import { MovingGlobe } from "@/components/moving-globe";
+import { configured, listVehicles, publicDb } from "@/lib/db";
 import { company, services } from "@/lib/catalogue";
 import { siteUrl } from "@/lib/brand";
-import { VehicleCards } from "@/components/vehicles";
-import { configured, listVehicles } from "@/lib/db";
-import { WorldMap } from "@/components/world-map";
+
 export const metadata = { alternates: { canonical: "/" } };
-const benefits = [
-  ["Integrated business solutions", Network],
-  ["Personalised client assistance", Fingerprint],
-  ["Transparent service processes", ShieldCheck],
-  ["Professional communication", MessageSquare],
-  ["International business focus", Globe2],
-  ["Dedicated client support", Headphones],
-] as const;
-const steps = [
-  "Submit your enquiry",
-  "Receive a personalised consultation",
-  "Confirm your service requirements",
-  "Receive updates throughout the process",
-];
+
 export default async function Home() {
   if (configured()) await connection();
   const url = siteUrl()?.origin;
-  const vehicles = await listVehicles(3);
+  const [vehicles, resources] = await Promise.all([
+    listVehicles(3),
+    publicDb()
+      ?.from("content")
+      .select("slug,title")
+      .eq("published", true)
+      .order("title")
+      .limit(3),
+  ]);
   const organization = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Organization",
     name: company.name,
     url,
     slogan: company.slogan,
-    logo: url && url + "/assets/smart-deals-logo.jpeg",
+    logo: url && url + "/assets/wordmark.webp",
   }).replace(/</g, "\\u003c");
   return (
     <>
@@ -50,165 +44,267 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: organization }}
       />
-      <section className="hero">
-        <picture className="hero-image">
-          <img
-            src="/assets/homepage.webp"
-            width={736}
-            height={1308}
-            alt=""
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="hero-shade" />
+      <section className="hero hero-home">
         <div className="shell hero-content">
-          <div className="eyebrow">{company.name}</div>
-          <h1>
-            Connecting People,
-            <br className="desktop-break" /> Businesses and
-            <br className="desktop-break" /> Opportunities Across Borders.
-          </h1>
-          <p className="hero-slogan">{company.slogan}</p>
+          <h1>Some journeys begin with a passport. Others with a shipment.</h1>
           <p className="hero-description">
-            Smart Deals Global provides integrated solutions in immigration,
-            international travel, motor vehicles, logistics and global trade,
-            helping individuals and businesses navigate opportunities beyond
-            borders.
+            Start with the right support for relocation, travel, vehicle
+            sourcing, freight or international trade. Five divisions, one clear
+            place to begin.
           </p>
           <div className="actions">
             <a className="button gold" href="#services">
-              Explore Our Services <ArrowRight size={19} />
+              Find your service <ArrowRight size={18} />
             </a>
             <Link className="button outline" href="/quote">
-              Request a Free Enquiry <ArrowRight size={17} />
+              Start an enquiry
             </Link>
           </div>
+          <div className="hero-note">
+            <CircleCheck size={17} /> Choose a division before sharing your
+            details
+          </div>
         </div>
+        <div className="hero-globe-wrap"><MovingGlobe /></div>
         <a
           href="#services"
           className="hero-scroll"
           aria-label="Scroll to services"
         >
-          <ArrowDown size={21} />
+          <ArrowDown size={20} />
         </a>
       </section>
+
       <section id="services" className="section services">
         <div className="shell">
-          <div className="section-head">
-            <div className="eyebrow">Our Services</div>
-            <h2>Five divisions. One global outlook.</h2>
+          <div className="section-head section-head-wide">
+            <div>
+              <h2>What are you planning?</h2>
+            </div>
             <p>
-              Practical support for people and businesses navigating
-              cross-border opportunities.
+              Choose one of five divisions to see what it covers and the details
+              that will help us understand your request.
             </p>
           </div>
-          <ServiceCards />
-        </div>
-      </section>
-      <section className="section navy">
-        <div className="shell split">
-          <div>
-            <div className="eyebrow">About Smart Deals Global</div>
-            <h2>Make your next international move with clarity.</h2>
-            <p>
-              We simplify international mobility, transportation and commercial
-              transactions for individuals, families, entrepreneurs and
-              corporate clients.
-            </p>
-            <Link className="button outline" href="/about">
-              About Smart Deals Global <ArrowRight size={15} />
+          <ServiceExplorer />
+          <div className="section-foot-link">
+            <Link href="/services">
+              Compare all services <ArrowRight size={16} />
             </Link>
           </div>
-          <div className="benefits">
-            {benefits.map(([label, Icon]) => (
-              <div key={label}>
-                <Icon size={24} />
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
-      <section className="section">
-        <div className="shell">
-          <div className="section-head">
-            <div className="eyebrow">How it works</div>
-            <h2>From first enquiry to progress updates</h2>
+
+      <section className="section how-section">
+        <div className="shell how-layout">
+          <div className="how-intro">
+            <h2>Start with the plan. We’ll help you find the next step.</h2>
+            <p>
+              Each enquiry starts with your needs and the information relevant
+              to that division. You can review the details before submitting.
+            </p>
+            <Link className="text-link" href="/about">
+              How Smart Deals Global works <ArrowRight size={16} />
+            </Link>
           </div>
-          <ol className="steps">
-            {steps.map((step, i) => (
-              <li key={step}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                <h3>{step}</h3>
-              </li>
-            ))}
+          <ol className="journey-list">
+            <li>
+              <span>01</span>
+              <div>
+                <h3>Choose a service</h3>
+                <p>Relocation, travel, vehicles, logistics or trade.</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <h3>Share the essentials</h3>
+                <p>
+                  The enquiry form asks for details that match your request.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <h3>Discuss what follows</h3>
+                <p>
+                  Availability, requirements and outcomes depend on the service
+                  and relevant providers or authorities.
+                </p>
+              </div>
+            </li>
           </ol>
         </div>
       </section>
-      <section className="section navy">
+
+      <section className="section route-section navy">
         <div className="shell split">
-          <div>
-            <div className="eyebrow">International connectivity</div>
-            <h2>Across borders, at every step.</h2>
+          <div className="stack">
+            <h2>People, goods and vehicles each follow a different route.</h2>
             <p>
-              Tell us where you’re starting and where you need to go so we can
-              discuss the options for your journey or shipment.
+              For travel and freight, share where the journey or shipment starts
+              and where it needs to go. For relocation, trade or a vehicle
+              search, start with the destination or item you have in mind.
             </p>
-            <Link className="button outline" href="/quote">
-              Discuss your route <ArrowRight size={16} />
+            <Link className="button outline" href="/services">
+              Explore the five divisions <ArrowRight size={16} />
             </Link>
           </div>
           <WorldMap />
         </div>
       </section>
-      <section className="section soft">
+
+      <section className="section marketplace-section">
         <div className="shell">
-          <div className="section-head">
-            <div className="eyebrow">Motor Vehicles</div>
-            <h2>Vehicle marketplace</h2>
+          <div className="section-head section-head-wide">
+            <div>
+              <h2>Find a vehicle or ask us to source one.</h2>
+            </div>
+            <p>
+              Browse published listings by make, model, fuel type and other
+              details. No listings are shown unless they are published in the
+              marketplace.
+            </p>
           </div>
           <VehicleCards vehicles={vehicles} />
-          <div className="center">
-            <Link href="/vehicles" className="button blue">
-              View Marketplace <ArrowRight size={16} />
+          <div className="section-foot-link">
+            <Link href="/vehicles">
+              Search the vehicle marketplace <ArrowRight size={16} />
             </Link>
           </div>
         </div>
       </section>
-      <section className="section">
+
+      <section className="section resources-section soft">
+        <div className="shell">
+          <div className="section-head section-head-wide">
+            <div>
+              <h2>Useful details for your next conversation.</h2>
+            </div>
+            <p>
+              Read practical starting guides for relocation, travel, vehicle
+              sourcing and international trade.
+            </p>
+          </div>
+          <div className="resource-preview-list">
+            {resources?.data?.length ? (
+              resources.data.map((item) => (
+                <Link
+                  className="resource-preview"
+                  href={`/insights/${item.slug}`}
+                  key={item.slug}
+                >
+                  <span className="resource-mark">
+                    <Globe2 size={20} />
+                  </span>
+                  <span>
+                    <strong>{item.title}</strong>
+                    <small>Open this published guide</small>
+                  </span>
+                  <ArrowRight size={17} />
+                </Link>
+              ))
+            ) : (
+              <>
+                <Link className="resource-preview" href="/insights#immigration">
+                  <span className="resource-mark">
+                    <Globe2 size={20} />
+                  </span>
+                  <span>
+                    <strong>Plan a relocation enquiry</strong>
+                    <small>
+                      Organise your destination, dates and questions before you
+                      enquire.
+                    </small>
+                  </span>
+                  <ArrowRight size={17} />
+                </Link>
+                <Link className="resource-preview" href="/insights#travel">
+                  <span className="resource-mark">
+                    <Plane size={20} />
+                  </span>
+                  <span>
+                    <strong>Prepare for travel planning</strong>
+                    <small>
+                      Gather route, dates, traveller numbers and preferences.
+                    </small>
+                  </span>
+                  <ArrowRight size={17} />
+                </Link>
+                <Link className="resource-preview" href="/insights#trade">
+                  <span className="resource-mark">
+                    <PackageCheck size={20} />
+                  </span>
+                  <span>
+                    <strong>Describe a shipment or trade request</strong>
+                    <small>
+                      Start with the goods, origin, destination and timeframe.
+                    </small>
+                  </span>
+                  <ArrowRight size={17} />
+                </Link>
+              </>
+            )}
+          </div>
+          <div className="section-foot-link">
+            <Link href="/insights">
+              Visit Insights & Resources <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section faq-section">
         <div className="shell faq">
           <div>
-            <div className="eyebrow">FAQs</div>
-            <h2>Frequently asked questions</h2>
+            <h2>Good to know before you start.</h2>
+            <p>
+              Answers to questions about our services and the enquiry process.
+            </p>
           </div>
           <div>
-            {services.map((s) => (
-              <details key={s.id}>
+            {services.map((service) => (
+              <details key={service.id}>
                 <summary>
-                  {s.faq}
-                  <CircleCheck size={17} />
+                  {service.faq}
+                  <CircleCheck aria-hidden="true" size={17} />
                 </summary>
-                <p>{s.answer}</p>
+                <p>{service.answer}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
-      <section className="section navy">
-        <div className="shell split">
+
+      <section className="section enquiry-section navy">
+        <div className="shell enquiry-panel">
           <div>
-            <div className="eyebrow">Get started</div>
-            <h2>Your Next Opportunity Starts Here.</h2>
-            <p>Tell us what you need or request a consultation.</p>
+            <h2>Tell us where you’d like to begin.</h2>
+            <p>
+              Choose the service that fits best. We’ll open the matching enquiry
+              form.
+            </p>
           </div>
-          <div className="actions">
-            <Link className="button gold" href="/quote">
-              Request a Quote <ArrowRight size={17} />
-            </Link>
-            <Link className="button outline" href="/contact">
-              Contact Us
-            </Link>
-          </div>
+          <form action="/quote" method="get" className="home-service-form">
+            <label className="field">
+              Which service do you need?
+              <select name="division" defaultValue="" required>
+                <option value="" disabled>
+                  Select a service
+                </option>
+                {services.map((service) => (
+                  <option value={service.id} key={service.id}>
+                    {service.name}
+                  </option>
+                ))}
+                <option value="general">I’m not sure yet</option>
+              </select>
+            </label>
+            <button className="button gold">
+              Continue to enquiry <ArrowRight size={17} />
+            </button>
+          </form>
         </div>
       </section>
     </>

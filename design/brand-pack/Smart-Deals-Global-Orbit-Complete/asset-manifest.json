@@ -1,0 +1,37 @@
+{
+  "brand": "Smart Deals Global",
+  "concept": "Orbit",
+  "date": "2026-12-11",
+  "logoVariants": [
+    "smart-deals-symbol-light",
+    "smart-deals-horizontal-light",
+    "smart-deals-stacked-light",
+    "smart-deals-wordmark-light",
+    "smart-deals-symbol-dark",
+    "smart-deals-horizontal-dark",
+    "smart-deals-stacked-dark",
+    "smart-deals-wordmark-dark",
+    "smart-deals-symbol-black",
+    "smart-deals-horizontal-black",
+    "smart-deals-stacked-black",
+    "smart-deals-wordmark-black",
+    "smart-deals-symbol-white",
+    "smart-deals-horizontal-white",
+    "smart-deals-stacked-white",
+    "smart-deals-wordmark-white",
+    "smart-deals-symbol-navy",
+    "smart-deals-horizontal-navy",
+    "smart-deals-stacked-navy",
+    "smart-deals-wordmark-navy"
+  ],
+  "clientImages": [
+    "01-orbit-identity",
+    "02-light-and-dark",
+    "03-stationery-concept",
+    "04-travel-folder-concept",
+    "05-freight-label-concept",
+    "06-office-sign-concept",
+    "07-brand-colours",
+    "08-logo-family"
+  ]
+}

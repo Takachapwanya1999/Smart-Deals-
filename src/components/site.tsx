@@ -1,64 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BriefcaseBusiness,
-  CarFront,
-  Globe2,
-  Plane,
-  Ship,
-  ChevronDown,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowRight, Globe2, ChevronDown, MessageCircle } from "lucide-react";
 import { company, services } from "@/lib/catalogue";
 import { serviceCardImages } from "@/lib/service-images";
-import { brandImage } from "@/lib/brand";
 import { readSettings } from "@/lib/db";
 import { MobileMenu } from "@/components/mobile-menu";
-const icons = [Globe2, Plane, CarFront, Ship, BriefcaseBusiness];
 const nav = [
-  ["About Us", "/about"],
   ["Vehicle Marketplace", "/vehicles"],
-  ["Track Your Request", "/track"],
   ["Insights & Resources", "/insights"],
+  ["About Us", "/about"],
   ["Contact Us", "/contact"],
 ];
 function Logo({ footer = false }: { footer?: boolean }) {
-  const image = brandImage();
   return (
     <Link
       className={"brand " + (footer ? "footer-brand" : "")}
       href="/"
       aria-label="Smart Deals Global home"
     >
-      {image ? (
-        <>
-          {footer ? (
-            <Image src={image} width={144} height={96} alt="" />
-          ) : (
-            <>
-              <Image
-                className="brand-wordmark"
-                src="/assets/wordmark.webp"
-                width={108}
-                height={59}
-                alt=""
-              />
-              <Image
-                className="brand-emblem"
-                src="/assets/emblem.webp"
-                width={48}
-                height={28}
-                alt=""
-              />
-            </>
-          )}
-        </>
-      ) : (
-        <span>
-          <b>SMART DEALS</b>
-          <small>GLOBAL (PTY) LTD</small>
-        </span>
+      <Image
+        className="brand-logo"
+        src="/assets/wordmark.webp"
+        width={400}
+        height={184}
+        alt="Smart Deals Global"
+        preload={!footer}
+      />
+      {!footer && (
+        <Image
+          className="brand-emblem"
+          src="/assets/emblem.webp"
+          width={256}
+          height={176}
+          alt=""
+        />
       )}
     </Link>
   );
@@ -76,6 +51,7 @@ export async function Header() {
             {settings.email && (
               <a href={"mailto:" + settings.email}>{settings.email}</a>
             )}
+            <Link href="/track">Track a request</Link>
             <Link href="/portal">
               Client Portal <ArrowRight size={13} />
             </Link>
@@ -86,13 +62,12 @@ export async function Header() {
         <div className="shell nav">
           <Logo />
           <nav aria-label="Main navigation" className="desktop-nav">
-            <Link href="/">Home</Link>
-            <Link href="/about">About Us</Link>
             <details>
               <summary>
-                Our Services <ChevronDown size={13} />
+                Services <ChevronDown size={13} />
               </summary>
               <div className="dropdown">
+                <Link href="/services">All services</Link>
                 {services.map((s) => (
                   <Link key={s.id} href={"/services/" + s.slug}>
                     {s.name}
@@ -100,25 +75,19 @@ export async function Header() {
                 ))}
               </div>
             </details>
-            {nav.slice(1).map(([name, href]) => (
+            {nav.map(([name, href]) => (
               <Link key={href} href={href}>
                 {name}
               </Link>
             ))}
           </nav>
           <Link href="/quote" className="button gold nav-quote">
-            Request a Quote <ArrowRight size={16} />
+            Start an enquiry <ArrowRight size={16} />
           </Link>
           <MobileMenu
             links={[
-              { label: "Home", href: "/" },
+              { label: "Services", href: "/services" },
               ...nav.map(([label, href]) => ({ label, href })),
-              ...services.map((s) => ({
-                label: s.name,
-                href: "/services/" + s.slug,
-              })),
-              { label: "Client Portal", href: "/portal" },
-              { label: "Request a Quote", href: "/quote" },
             ]}
           />
         </div>
@@ -151,11 +120,12 @@ export async function Footer() {
               {name}
             </Link>
           ))}
+          <Link href="/track">Track a request</Link>
           <Link href="/portal">Client Portal</Link>
         </div>
         <div>
           <h2>Start a conversation</h2>
-          <Link href="/quote">Request a quote</Link>
+          <Link href="/quote">Start an enquiry</Link>
           {settings.email && (
             <a href={"mailto:" + settings.email}>{settings.email}</a>
           )}
@@ -183,47 +153,39 @@ export async function Footer() {
 export function ServiceCards() {
   return (
     <div className="cards">
-      {services.map((s, i) => {
-        const Icon = icons[i];
-        return (
-          <article key={s.id} className="service-card">
-            <div className="card-image">
-              <Image
-                {...serviceCardImages[s.id]}
-                fill
-                sizes="(max-width: 650px) 46vw, (max-width: 900px) 30vw, (max-width: 1415px) 18vw, 250px"
-              />
-            </div>
-            <div className="card-content">
-              <div className="card-icon">
-                <Icon size={22} />
-              </div>
-              <h3>{s.name}</h3>
-              <p>{s.description}</p>
-              <Link href={"/services/" + s.slug} prefetch={false}>
-                Learn more<span className="sr-only"> about {s.name}</span>{" "}
-                <ArrowRight size={15} />
-              </Link>
-            </div>
-          </article>
-        );
-      })}
+      {services.map((s) => (
+        <article key={s.id} className="service-card">
+          <div className="card-image">
+            <Image
+              {...serviceCardImages[s.id]}
+              fill
+              sizes="(max-width: 650px) 46vw, (max-width: 900px) 30vw, (max-width: 1415px) 18vw, 250px"
+            />
+          </div>
+          <div className="card-content">
+            <h3>{s.name}</h3>
+            <p>{s.description}</p>
+            <Link href={"/services/" + s.slug} prefetch={false}>
+              Explore service<span className="sr-only">: {s.name}</span>{" "}
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+        </article>
+      ))}
     </div>
   );
 }
 export function PageIntro({
-  label,
   title,
   description,
 }: {
-  label: string;
+  label?: string;
   title: string;
   description?: string;
 }) {
   return (
     <section className="page-intro">
       <div className="shell">
-        <div className="eyebrow">{label}</div>
         <h1>{title}</h1>
         {description && <p>{description}</p>}
       </div>

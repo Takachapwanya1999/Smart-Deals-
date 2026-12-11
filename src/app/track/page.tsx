@@ -33,14 +33,17 @@ export default async function Track({
       <PageIntro
         label="Request Tracking"
         title="Follow your request."
-        description="Sign in with your verified client account to check your application or shipment progress."
+        description="Sign in with your verified client account, then enter the request reference to view updates linked to your account."
       />
       <section className="section">
         <div className="shell prose stack">
           {!user ? (
-            <Link className="button blue" href="/portal">
-              Sign in to the client portal
-            </Link>
+            <div className="stack">
+              <p>Request details are only shown after you sign in.</p>
+              <Link className="button blue" href="/portal">
+                Sign in to the client portal
+              </Link>
+            </div>
           ) : (
             <>
               <form className="form panel">

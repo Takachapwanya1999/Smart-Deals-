@@ -1,7 +1,7 @@
 export const serviceImages = {
   immigration: {
-    src: "/assets/immigration.webp",
-    alt: "Illustrated poster about U.S. immigration policy in 2025, showing a visa, graduation cap and Statue of Liberty",
+    src: "/assets/immigration.jpg",
+    alt: "A group of travellers looking out over a mountain landscape",
   },
   travel: {
     src: "/assets/travel.webp",

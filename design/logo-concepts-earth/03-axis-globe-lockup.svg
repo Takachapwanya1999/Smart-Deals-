@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-label="Smart Deals Global, Axis Globe concept">
+ <g transform="translate(8 4) scale(.44)"><circle cx="128" cy="128" r="101" fill="none" stroke="#071D49" stroke-width="16"/><path d="M35 128 C70 93 186 93 221 128 C186 163 70 163 35 128Z" fill="none" stroke="#D4AF37" stroke-width="15" stroke-linejoin="round"/><path d="M128 30 C81 76 81 180 128 226 C175 180 175 76 128 30Z" fill="none" stroke="#071D49" stroke-width="14" stroke-linejoin="round"/></g>
+ <text x="132" y="64" fill="#071D49" font-family="Manrope, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-.8">SMART DEALS</text><path d="M132 76 H482" stroke="#D4AF37" stroke-width="2"/><text x="133" y="99" fill="#071D49" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="5">GLOBAL</text>
+</svg>

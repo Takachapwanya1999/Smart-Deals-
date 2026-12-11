@@ -72,6 +72,23 @@ export async function listVehicles(
         key,
         "%" + filter[key].slice(0, 60).replace(/[%_\\]/g, "") + "%",
       );
+  if (filter.q) {
+    const term = filter.q
+      .slice(0, 60)
+      .replace(/[%_\\,.():]/g, "")
+      .trim();
+    if (term) {
+      const match = `%${term}%`;
+      query = query.or(
+        `make.ilike.${match},model.ilike.${match},specifications.ilike.${match}`,
+      );
+    }
+  }
+  if (filter.fuel)
+    query = query.ilike(
+      "fuel",
+      "%" + filter.fuel.slice(0, 40).replace(/[%_\\]/g, "") + "%",
+    );
   for (const key of ["transmission", "availability"] as const)
     if (filter[key]) query = query.eq(key, filter[key].slice(0, 40));
   if (/^\d{4}$/.test(filter.year ?? ""))

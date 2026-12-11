@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Axis Globe symbol">
+  <circle cx="128" cy="128" r="101" fill="none" stroke="#071D49" stroke-width="16"/>
+  <path d="M35 128 C70 93 186 93 221 128 C186 163 70 163 35 128Z" fill="none" stroke="#D4AF37" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M128 30 C81 76 81 180 128 226 C175 180 175 76 128 30Z" fill="none" stroke="#071D49" stroke-width="14" stroke-linejoin="round"/>
+</svg>

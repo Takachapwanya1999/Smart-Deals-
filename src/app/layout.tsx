@@ -12,7 +12,20 @@ export const metadata: Metadata = {
   },
   description:
     "Integrated immigration, travel, vehicle sourcing, logistics and international trade support.",
-  icons: { icon: "/assets/emblem.webp" },
+  icons: {
+    icon: [
+      {
+        url: "/assets/emblem.webp",
+        type: "image/webp",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/assets/emblem.webp",
+        type: "image/webp",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+  },
   openGraph: {
     type: "website",
     siteName: company.name,

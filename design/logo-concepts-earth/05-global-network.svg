@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Global Network globe symbol">
+  <circle cx="128" cy="128" r="101" fill="none" stroke="#071D49" stroke-width="16"/>
+  <path d="M128 30 C82 75 82 181 128 226 C174 181 174 75 128 30Z" fill="none" stroke="#071D49" stroke-width="11"/>
+  <path d="M62 92 C91 85 116 108 133 128 C151 149 170 167 196 162" fill="none" stroke="#D4AF37" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="62" cy="92" r="13" fill="#D4AF37"/><circle cx="133" cy="128" r="13" fill="#D4AF37"/><circle cx="196" cy="162" r="13" fill="#D4AF37"/>
+</svg>
