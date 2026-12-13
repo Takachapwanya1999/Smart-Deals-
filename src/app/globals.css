@@ -923,6 +923,27 @@ summary::-webkit-details-marker {
   color: var(--deep-gold);
   margin-top: 2px;
 }
+.visa-services {
+  border-top: 1px solid var(--line);
+}
+.visa-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+  gap: 36px 56px;
+  margin-block: 32px;
+}
+.visa-groups h3 {
+  color: var(--blue);
+  font-size: 1.25rem;
+}
+.visa-groups .offering-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 10px;
+  font-size: 0.94rem;
+}
+@media (max-width: 520px) {
+  .visa-groups .offering-list { grid-template-columns: 1fr; }
+}
 .prepare-panel {
   padding: 25px;
   border: 1px solid var(--line);
@@ -2976,4 +2997,16 @@ footer {
   .resource-guide-list .resource-guide-image { min-height: 205px; }
   .resource-guide-list .guide-details { grid-template-columns: 1fr; gap: 9px; }
   .resource-guide-actions { gap: 8px 18px; }
+}
+.particle-network {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.52;
+  mask-image: linear-gradient(90deg, #000, #0006 30% 70%, #000);
+}
+@media print, (forced-colors: active) {
+  .particle-network { display: none; }
 }

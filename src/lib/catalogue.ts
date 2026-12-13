@@ -3,6 +3,7 @@ export type Field = {
   label: string;
   type?: string;
   options?: string[];
+  suggestions?: string[];
   optional?: boolean;
 };
 const field = (
@@ -16,6 +17,44 @@ const select = (name: string, label: string, options: string[]): Field => ({
   label,
   options,
 });
+export const southAfricanVisaServices = [
+  "General work visa",
+  "Critical skills visa",
+  "Corporate visa",
+  "Intra-company transfer visa",
+  "Permanent residence",
+  "Life partner visa",
+  "Spousal visa",
+  "Waivers",
+  "Visa extension",
+  "Relative visa",
+  "Medical visa",
+  "Volunteer visa",
+  "Study visa",
+  "Treaty visa",
+  "Tourism visa",
+];
+
+export const internationalVisaDestinations = [
+  "Australia",
+  "Canada",
+  "China",
+  "Czech Republic",
+  "Finland",
+  "Germany",
+  "Hungary",
+  "Ireland",
+  "Israel",
+  "Lithuania",
+  "Malaysia",
+  "New Zealand",
+  "Poland",
+  "Thailand",
+  "United Arab Emirates (Dubai)",
+  "United Kingdom",
+  "United States (USA)",
+];
+
 export const services = [
   {
     id: "immigration",
@@ -33,14 +72,17 @@ export const services = [
       "Settlement planning",
     ],
     fields: [
-      field("destination", "Destination country"),
-      select("category", "Visa category", [
+      {
+        ...field("destination", "Destination country"),
+        suggestions: ["South Africa", ...internationalVisaDestinations],
+      },
+      select("category", "Visa category or service", [
+        ...southAfricanVisaServices,
         "Visitor",
         "Study",
         "Work",
         "Business",
         "Family or spouse",
-        "Permanent residence",
         "Renewal or extension",
         "Unsure",
       ]),

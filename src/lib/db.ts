@@ -104,12 +104,15 @@ export async function listVehicles(
     const start = (Math.max(1, Number(filter.page)) - 1) * limit;
     query = query.range(start, start + limit - 1);
   }
-  const { data, error } = await query
+  const { data, error, status } = await query
     .order("created_at", { ascending: false })
     .order("id")
     .limit(limit);
   if (error) {
-    console.error("Vehicle inventory query failed", { code: error.code });
+    console.error("Vehicle inventory query failed", {
+      status,
+      code: error.code || (status === 0 ? "NETWORK_ERROR" : "UNKNOWN"),
+    });
     return null;
   }
   return (data ?? []) as Vehicle[];

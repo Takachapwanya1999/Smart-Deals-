@@ -3,7 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, CircleCheck } from "lucide-react";
 import { MovingGlobe } from "@/components/moving-globe";
-import { services } from "@/lib/catalogue";
+import {
+  internationalVisaDestinations,
+  services,
+  southAfricanVisaServices,
+} from "@/lib/catalogue";
 import { serviceImages } from "@/lib/service-images";
 
 const serviceStories = {
@@ -123,6 +127,35 @@ export default async function ServicePage({
           </div>
         </div>
       </section>
+
+      {service.id === "immigration" && (
+        <section className="section visa-services">
+          <div className="shell">
+            <h2>Visa services</h2>
+            <div className="visa-groups">
+              {[
+                { title: "South African visas and permits", items: southAfricanVisaServices },
+                { title: "International visa destinations", items: internationalVisaDestinations },
+              ].map(({ title, items }) => (
+                <div key={title}>
+                  <h3>{title}</h3>
+                  <ul className="offering-list">
+                    {items.map((item) => (
+                      <li key={item}>
+                        <CircleCheck size={17} aria-hidden="true" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <Link className="button blue" href="/quote?division=immigration">
+              Enquire about a visa <ArrowRight size={16} />
+            </Link>
+          </div>
+        </section>
+      )}
 
       <section className="section soft">
         <div className="shell service-detail-layout">

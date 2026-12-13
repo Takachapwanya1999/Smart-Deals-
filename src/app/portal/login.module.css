@@ -34,6 +34,7 @@
   color: var(--navy);
 }
 .glass {
+  z-index: 1;
   min-width: 0;
   padding: clamp(24px, 3vw, 44px);
   border-radius: 32px;

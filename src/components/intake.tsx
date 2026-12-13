@@ -1,11 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
 import Script from "next/script";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { services, type Field } from "@/lib/catalogue";
 
 export function Input({ field, value }: { field: Field; value?: string }) {
+  const listId = useId();
   return (
     <label className="field">
       {field.label}
@@ -23,6 +24,7 @@ export function Input({ field, value }: { field: Field; value?: string }) {
         </select>
       ) : (
         <input
+          list={field.suggestions ? listId : undefined}
           name={field.name}
           type={field.type ?? "text"}
           defaultValue={value}
@@ -37,6 +39,13 @@ export function Input({ field, value }: { field: Field; value?: string }) {
           }
           min={field.type === "number" ? "0.01" : undefined}
         />
+      )}
+      {field.suggestions && (
+        <datalist id={listId}>
+          {field.suggestions.map((value) => (
+            <option key={value} value={value} />
+          ))}
+        </datalist>
       )}
     </label>
   );

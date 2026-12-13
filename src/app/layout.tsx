@@ -3,6 +3,7 @@ import { Header, Footer } from "@/components/site";
 import { company } from "@/lib/catalogue";
 import { siteUrl } from "@/lib/brand";
 import { AnalyticsConsent } from "@/components/analytics-consent";
+import { ParticleNetwork } from "@/components/particle-network";
 import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
@@ -43,6 +44,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <ParticleNetwork />
         <AnalyticsConsent id={process.env.NEXT_PUBLIC_GA_ID} />
       </body>
     </html>
