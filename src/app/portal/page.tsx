@@ -1,3 +1,4 @@
+import styles from "./login.module.css";
 import Link from "next/link";
 import { PageIntro } from "@/components/site";
 import { Input } from "@/components/intake";
@@ -36,6 +37,52 @@ export default async function Portal({
   const db = await sessionDb();
   const user = (await db?.auth.getUser())?.data.user;
   const { notice } = await searchParams;
+
+  if (!user && db) {
+    return (
+      <section className={styles.scene}>
+        <div className={`shell ${styles.layout}`}>
+          <div className={styles.intro}>
+            <p>Client Portal</p>
+            <h1>Access your client account.</h1>
+          </div>
+          <div className={styles.glass}>
+            <Notice notice={notice} />
+            <form action={authenticate} className="form">
+              <h2>Sign in or create an account</h2>
+              <Input field={{ name: "email", label: "Email", type: "email" }} />
+              <Input
+                field={{
+                  name: "password",
+                  label: "Password (at least 12 characters)",
+                  type: "password",
+                }}
+              />
+              <div className="actions">
+                <button name="intent" value="signin" className="button blue">
+                  Sign in
+                </button>
+                <button name="intent" value="signup" className="button">
+                  Create account
+                </button>
+              </div>
+            </form>
+            <details>
+              <summary>Forgot your password?</summary>
+              <form action={authenticate} className="form">
+                <Input
+                  field={{ name: "email", label: "Email", type: "email" }}
+                />
+                <button name="intent" value="reset" className="button blue">
+                  Send reset link
+                </button>
+              </form>
+            </details>
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <>
       <PageIntro
@@ -48,50 +95,7 @@ export default async function Portal({
         <div className="shell stack">
           <Notice notice={notice} />
           {!user ? (
-            <div className="split" style={{ alignItems: "start" }}>
-              {db ? (
-                <>
-                  <form action={authenticate} className="form panel">
-                    <h2>Sign in or create an account</h2>
-                    <Input
-                      field={{ name: "email", label: "Email", type: "email" }}
-                    />
-                    <Input
-                      field={{
-                        name: "password",
-                        label: "Password (at least 12 characters)",
-                        type: "password",
-                      }}
-                    />
-                    <div className="actions">
-                      <button
-                        name="intent"
-                        value="signin"
-                        className="button blue"
-                      >
-                        Sign in
-                      </button>
-                      <button name="intent" value="signup" className="button">
-                        Create account
-                      </button>
-                    </div>
-                  </form>
-                  <form action={authenticate} className="form panel">
-                    <h2>Reset your password</h2>
-                    <Input
-                      field={{ name: "email", label: "Email", type: "email" }}
-                    />
-                    <button name="intent" value="reset" className="button blue">
-                      Send reset link
-                    </button>
-                  </form>
-                </>
-              ) : (
-                <p className="notice">
-                  Client accounts are currently unavailable.
-                </p>
-              )}
-            </div>
+            <p className="notice">Client accounts are currently unavailable.</p>
           ) : (
             <Workspace userId={user.id} email={user.email ?? ""} />
           )}

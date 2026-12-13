@@ -1,0 +1,99 @@
+.scene {
+  background:
+    radial-gradient(
+      ellipse 68% 58% at 80% 118%,
+      #0057a8 45%,
+      #71bbed 62%,
+      #fff 63%,
+      transparent 64%
+    ),
+    url("/assets/globe-poster.svg") right 8% center / auto 115% no-repeat,
+    linear-gradient(120deg, white 10%, #dfedfb 64%, #92bfdf);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(420px, 500px);
+  align-items: center;
+  gap: 32px;
+  padding-block: clamp(48px, 7vw, 110px);
+}
+.intro p {
+  color: var(--blue);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border-left: 3px solid var(--gold);
+  padding-left: 12px;
+}
+.intro h1 {
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 1.06;
+  max-width: 11ch;
+  margin: 18px 0 0;
+  color: var(--navy);
+}
+.glass {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 32px;
+  border: 1px solid white;
+  background: linear-gradient(135deg, #ffffffed, #ffffff91 65%, #ffffffcd);
+  backdrop-filter: blur(17px) saturate(145%);
+  box-shadow:
+    inset 0 2px 5px white,
+    inset 0 -3px 8px #96bbdc55,
+    0 24px 60px #071d4926;
+}
+.glass h2 {
+  font-size: 1.55rem;
+  line-height: 1.2;
+  margin: 0;
+}
+.glass label input {
+  min-width: 0;
+  border-radius: 13px;
+  background: #ffffffbf;
+  border-color: #819ab3;
+  box-shadow: inset 0 2px 4px #071d4910;
+}
+.glass button {
+  flex: 1 0 auto;
+}
+.glass details {
+  margin-top: 24px;
+  border-top: 1px solid #071d4926;
+  padding-top: 18px;
+}
+.glass summary {
+  cursor: pointer;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.glass details form,
+.glass > p + form {
+  margin-top: 18px;
+}
+@media (max-width: 850px) {
+  .scene {
+    background-position:
+      center,
+      30% 170px,
+      center;
+    background-size: auto, 620px, auto;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 500px);
+    justify-content: center;
+    padding-block: 36px;
+    gap: 24px;
+  }
+  .intro h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+    max-width: 16ch;
+  }
+  .glass button {
+    flex-basis: 100%;
+  }
+}
