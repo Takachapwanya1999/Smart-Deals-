@@ -174,13 +174,19 @@ export function Intake({
             Leave blank
             <input name="website" tabIndex={-1} autoComplete="off" />
           </label>
-          <label className="check">
-            <input type="checkbox" name="consent" required />
-            <span>
-              I agree that Smart Deals Global may use the information I provide
-              to assess and respond to this request.
-            </span>
-          </label>
+          <div className="enquiry-privacy">
+            <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
+              Privacy Policy <span>(opens in a new tab)</span>
+            </a>
+            <label className="check">
+              <input type="checkbox" name="consent" required />
+              <span>
+                I have read the Privacy Policy and consent to Smart Deals Global
+                (Pty) Ltd using my personal information to assess, respond to and
+                manage this enquiry.
+              </span>
+            </label>
+          </div>
           {captcha && (
             <>
               <Script

@@ -136,7 +136,10 @@ export async function Footer() {
       </div>
       <div className="shell footer-bottom">
         © {new Date().getFullYear()} {company.name}
-        <Link href="/insights">Resources & policies</Link>
+        <nav aria-label="Resources and policies">
+          <Link href="/insights">Resources</Link>
+          <Link href="/privacy-policy">Privacy Policy</Link>
+        </nav>
       </div>
       {whatsapp && (
         <a

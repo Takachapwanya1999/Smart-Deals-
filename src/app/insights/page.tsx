@@ -108,26 +108,28 @@ export default async function Insights() {
         </div>
       </section>
 
-      {data?.length ? (
-        <section className="section published-resources">
-          <div className="shell">
-            <div className="section-head section-head-wide">
-              <div>
-                <h2>More from Smart Deals Global.</h2>
-              </div>
-              <p>Articles and policies published by the team.</p>
+      <section className="section published-resources">
+        <div className="shell">
+          <div className="section-head section-head-wide">
+            <div>
+              <h2>More from Smart Deals Global.</h2>
             </div>
-            <div className="published-resource-list">
-              {data.map((item) => (
-                <Link key={item.slug} href={`/insights/${item.slug}`}>
-                  <span>{item.title}</span>
-                  <ArrowRight size={16} />
-                </Link>
-              ))}
-            </div>
+            <p>Company policies and resources.</p>
           </div>
-        </section>
-      ) : null}
+          <div className="published-resource-list">
+            <Link href="/privacy-policy">
+              <span>Privacy Policy</span>
+              <ArrowRight size={16} />
+            </Link>
+            {data?.map((item) => (
+              <Link key={item.slug} href={`/insights/${item.slug}`}>
+                <span>{item.title}</span>
+                <ArrowRight size={16} />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }
