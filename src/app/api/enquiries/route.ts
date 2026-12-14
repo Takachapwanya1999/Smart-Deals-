@@ -1,12 +1,12 @@
 import { createHmac } from "node:crypto";
 import { intakeSchema } from "@/lib/intake";
-import { serviceDb, sessionDb } from "@/lib/db";
+import { serviceDb, sessionDb, intakeAvailable } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
 import { BodyTooLarge, boundedBody } from "@/lib/request-body";
 export async function POST(request: Request) {
   const db = serviceDb(),
     secret = process.env.INTAKE_RATE_SECRET;
-  if (!db || !secret)
+  if (!db || !secret || !intakeAvailable())
     return Response.json(
       { error: "Online enquiry intake is currently unavailable." },
       { status: 503 },
@@ -35,11 +35,6 @@ export async function POST(request: Request) {
     );
   const { captcha, website, consent, ...details } = validated.data;
   const captchaSecret = process.env.TURNSTILE_SECRET_KEY;
-  if (process.env.NODE_ENV === "production" && !captchaSecret)
-    return Response.json(
-      { error: "Enquiry verification is unavailable." },
-      { status: 503 },
-    );
   if (captchaSecret) {
     try {
       const result = await fetch(

@@ -2,30 +2,14 @@
 
 Next.js App Router renders public pages and authenticated workspaces. Shared React components provide navigation, service layouts and field rendering. A service catalogue defines the five divisions and their intake fields. Server-side validators enforce the same catalogue on submission. Route handlers own public intake, file exchange and external integrations. Supabase SSR provides authenticated sessions, with PostgreSQL policies as the data access boundary.
 
-## Recommended system architecture
+## Request paths
 
-```mermaid
-flowchart TD
-    Website["Smart Deals Global corporate website"]
-    Website --> Portal["Client Portal"]
-    Website --> Admin["Admin Dashboard"]
-    Website --> Intake["Public enquiry intake"]
-    Portal --> Modules
-    Admin --> Modules
-    Intake --> Modules
-    subgraph Modules["Business management modules"]
-        Immigration["Immigration"]
-        Travel["Travel"]
-        Vehicles["Vehicles"]
-        Logistics["Logistics"]
-        Trade["Import / Export"]
-        Finance["Finance & CRM"]
-    end
-    Modules --> Database["Supabase PostgreSQL · row-level security"]
-    Portal --> Auth["Supabase Auth"]
-    Admin --> Auth
-    Modules --> Storage["Private Supabase Storage"]
-```
+[Open the standalone architecture diagram](docs/architecture.html) to see how Smart Deals Global handles public pages, enquiries and signed-in work. The diagram describes the code and deployment design. It does not certify which integrations are live.
+
+- **Public pages** render navigation without a settings lookup. The homepage streams listings and published guides independently, with built-in guides available while content loads. Contact settings are shared within one server render. Each anonymous fetch has a 4.5 second timeout. Signed-in responses stay private.
+- **Enquiries** use the same availability check on the page and the API. Production requires a Supabase URL and server key, a rate-limit secret and both Turnstile keys. After verification, a database function creates the enquiry and notification jobs. Resend is optional. Without the required configuration the page offers a checklist before requesting personal information.
+- **Contact details** come from public settings. Dokploy can supply verified fallbacks through `PUBLIC_CONTACT_EMAIL` and `PUBLIC_CONTACT_WHATSAPP` at runtime. Use an international number with country code. Leave unverified fields blank.
+- **Accounts** need the Supabase URL and publishable key at build time. Without them, the header omits account links. Direct visits explain the outage.
 
 The Client Portal and Admin Dashboard share the five service modules and the enquiry record that connects them. Finance & CRM is a cross-division business module for leads, client records, quotations, invoices and payments. Clients interact with their own quotations and invoices through the portal. Staff see the CRM and finance actions permitted by their roles.
 

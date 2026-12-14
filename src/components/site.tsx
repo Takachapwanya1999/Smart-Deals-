@@ -1,15 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Globe2, ChevronDown, MessageCircle } from "lucide-react";
+import { ArrowRight, Globe2, MessageCircle } from "lucide-react";
 import { company, services } from "@/lib/catalogue";
 import { serviceCardImages } from "@/lib/service-images";
-import { readSettings } from "@/lib/db";
-import { MobileMenu } from "@/components/mobile-menu";
+import { configured, readSettings } from "@/lib/db";
+import { Navigation } from "@/components/mobile-menu";
 const nav = [
-  ["Vehicle Marketplace", "/vehicles"],
-  ["Insights & Resources", "/insights"],
-  ["About Us", "/about"],
-  ["Contact Us", "/contact"],
+  ["Vehicles", "/vehicles"],
+  ["Guides", "/insights"],
+  ["About", "/about"],
+  ["Contact", "/contact"],
 ];
 function Logo({ footer = false }: { footer?: boolean }) {
   return (
@@ -18,28 +18,23 @@ function Logo({ footer = false }: { footer?: boolean }) {
       href="/"
       aria-label="Smart Deals Global home"
     >
-      <Image
-        className="brand-logo"
-        src="/assets/wordmark.webp"
-        width={400}
-        height={184}
-        alt="Smart Deals Global"
-        preload={!footer}
-      />
-      {!footer && (
-        <Image
-          className="brand-emblem"
-          src="/assets/emblem.webp"
-          width={256}
-          height={176}
-          alt=""
+      <picture>
+        {!footer && (
+          <source media="(max-width: 650px)" srcSet="/assets/emblem.webp" />
+        )}
+        <img
+          className="brand-logo"
+          src="/assets/wordmark.webp"
+          width={400}
+          height={184}
+          alt="Smart Deals Global"
+          loading={footer ? "lazy" : "eager"}
         />
-      )}
+      </picture>
     </Link>
   );
 }
-export async function Header() {
-  const settings = await readSettings();
+export function Header() {
   return (
     <>
       <div className="topbar">
@@ -48,47 +43,28 @@ export async function Header() {
             <Globe2 size={14} /> {company.slogan}
           </span>
           <span>
-            {settings.email && (
-              <a href={"mailto:" + settings.email}>{settings.email}</a>
+            {configured() ? (
+              <>
+                <Link href="/track">Track a request</Link>
+                <Link href="/portal">
+                  Client Portal <ArrowRight size={13} />
+                </Link>
+              </>
+            ) : (
+              <Link href="/contact">
+                Contact the team <ArrowRight size={13} />
+              </Link>
             )}
-            <Link href="/track">Track a request</Link>
-            <Link href="/portal">
-              Client Portal <ArrowRight size={13} />
-            </Link>
           </span>
         </div>
       </div>
       <header className="header">
         <div className="shell nav">
           <Logo />
-          <nav aria-label="Main navigation" className="desktop-nav">
-            <details>
-              <summary>
-                Services <ChevronDown size={13} />
-              </summary>
-              <div className="dropdown">
-                <Link href="/services">All services</Link>
-                {services.map((s) => (
-                  <Link key={s.id} href={"/services/" + s.slug}>
-                    {s.name}
-                  </Link>
-                ))}
-              </div>
-            </details>
-            {nav.map(([name, href]) => (
-              <Link key={href} href={href}>
-                {name}
-              </Link>
-            ))}
-          </nav>
-          <Link href="/quote" className="button gold nav-quote">
-            Start an enquiry <ArrowRight size={16} />
-          </Link>
-          <MobileMenu
-            links={[
-              { label: "Services", href: "/services" },
-              ...nav.map(([label, href]) => ({ label, href })),
-            ]}
+          <Navigation
+            links={nav}
+            divisions={services.map((s) => [s.name, "/services/" + s.slug])}
+            accounts={configured()}
           />
         </div>
       </header>
@@ -120,8 +96,12 @@ export async function Footer() {
               {name}
             </Link>
           ))}
-          <Link href="/track">Track a request</Link>
-          <Link href="/portal">Client Portal</Link>
+          {configured() && (
+            <>
+              <Link href="/track">Track a request</Link>
+              <Link href="/portal">Client Portal</Link>
+            </>
+          )}
         </div>
         <div>
           <h2>Start a conversation</h2>

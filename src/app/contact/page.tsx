@@ -1,3 +1,4 @@
+import { EnquiryOptions } from "@/components/enquiry-options";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -9,7 +10,7 @@ import {
 } from "lucide-react";
 import { PageIntro } from "@/components/site";
 import { Intake } from "@/components/intake";
-import { readSettings } from "@/lib/db";
+import { readSettings, intakeAvailable } from "@/lib/db";
 import { services } from "@/lib/catalogue";
 
 export const metadata = {
@@ -21,6 +22,7 @@ export const metadata = {
 
 export default async function Contact() {
   const settings = await readSettings();
+  const online = intakeAvailable();
   const embed =
     settings.address &&
     /^https:\/\/www\.google\.com\/maps\/embed\?/.test(settings.map ?? "")
@@ -63,18 +65,18 @@ export default async function Contact() {
     <>
       <PageIntro
         label="Contact Us"
-        title="Let’s start with what you need."
-        description="Choose a service division and share the main details in the enquiry form. If you are not sure where your request fits, select General enquiry."
+        title="Contact Smart Deals Global"
+        description="Get help with relocation, travel, vehicles, logistics or international trade."
       />
       <section className="section contact-section">
         <div className="shell contact-layout">
           <aside className="contact-sidebar">
-            <h2>Pick the way that works for you.</h2>
+            <h2>{channels.length ? "Contact details" : "Before you start"}</h2>
             <p>
-              The enquiry form is a good starting point. It helps route your
-              request and asks for details related to the service you choose.
+              Keep identity documents and financial details private. Only share
+              them through a verified, secure channel.
             </p>
-            {channels.length > 0 ? (
+            {channels.length > 0 && (
               <div className="contact-channels">
                 {channels.map(({ label, value, href, icon: Icon }) => (
                   <a href={href} key={label}>
@@ -86,11 +88,6 @@ export default async function Contact() {
                     <ArrowRight size={16} />
                   </a>
                 ))}
-              </div>
-            ) : (
-              <div className="contact-channels-empty">
-                <MessageCircle size={19} />
-                <span>Use the enquiry form to send your request.</span>
               </div>
             )}
             {settings.hours && (
@@ -135,14 +132,17 @@ export default async function Contact() {
             </div>
           </aside>
           <div className="contact-form-wrap">
-            <div className="contact-form-heading">
-              <h2>Tell us a little about your plans.</h2>
-              <p>
-                Required fields are marked in the form. You do not need to share
-                identity documents through this form.
-              </p>
-            </div>
-            <Intake initial="general" />
+            {online ? (
+              <>
+                <div className="contact-form-heading">
+                  <h2>Tell us a little about your plans.</h2>
+                  <p>All fields are required unless marked optional.</p>
+                </div>
+                <Intake initial="general" />
+              </>
+            ) : (
+              <EnquiryOptions compact />
+            )}
           </div>
         </div>
       </section>

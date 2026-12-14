@@ -50,143 +50,147 @@ export default async function Marketplace({
     <>
       <PageIntro
         label="Motor Vehicles"
-        title="Search the vehicle marketplace."
-        description="Find a published listing by make, model or specification. You can also ask the Motor Vehicles team to source a vehicle that fits your needs."
+        title="Vehicle marketplace"
+        description="Browse available listings or ask us to source a vehicle that fits your budget."
       />
       <section className="section vehicle-market">
         <div className="shell">
-          <div className="vehicle-search-intro">
-            <div>
-              <h2>Start broad. Narrow it down.</h2>
-            </div>
-            <p>
-              Use fuel type and transmission to filter the published inventory.
-              Other filters are available in the search below.
-            </p>
-          </div>
-          <div
-            className="vehicle-categories"
-            aria-label="Filter vehicles by fuel type"
-          >
-            <Link
-              className={
-                !query.fuel ? "category-chip selected" : "category-chip"
-              }
-              href={categoryLink("fuel")}
-            >
-              <CarFront size={18} />
-              All listings
-            </Link>
-            {fuelCategories.map((fuel) => (
-              <Link
-                key={fuel}
-                className={
-                  query.fuel === fuel
-                    ? "category-chip selected"
-                    : "category-chip"
-                }
-                href={categoryLink("fuel", fuel)}
+          {(filtered || page > 1 || !!vehicles?.length) && (
+            <>
+              <div className="vehicle-search-intro">
+                <div>
+                  <h2>Filter vehicles</h2>
+                </div>
+                <p>
+                  Use fuel type and transmission to filter the published
+                  inventory. Other filters are available in the search below.
+                </p>
+              </div>
+              <div
+                className="vehicle-categories"
+                aria-label="Filter vehicles by fuel type"
               >
-                <Fuel size={17} />
-                {fuel}
-              </Link>
-            ))}
-            {transmissionCategories.map((transmission) => (
-              <Link
-                key={transmission}
-                className={
-                  query.transmission === transmission
-                    ? "category-chip selected"
-                    : "category-chip"
-                }
-                href={categoryLink("transmission", transmission)}
-              >
-                <Gauge size={17} />
-                {transmission}
-              </Link>
-            ))}
-          </div>
-
-          <form
-            className="vehicle-search panel"
-            action="/vehicles"
-            method="get"
-          >
-            <div className="fields">
-              <label className="field vehicle-query">
-                Search make, model or details
-                <input
-                  name="q"
-                  type="search"
-                  defaultValue={query.q}
-                  placeholder="For example, Toyota Corolla"
-                  maxLength={60}
-                />
-              </label>
-              <label className="field">
-                Fuel type
-                <select name="fuel" defaultValue={query.fuel ?? ""}>
-                  <option value="">Any fuel</option>
-                  {fuelCategories.map((fuel) => (
-                    <option key={fuel}>{fuel}</option>
-                  ))}
-                </select>
-              </label>
-              <label className="field">
-                Transmission
-                <select
-                  name="transmission"
-                  defaultValue={query.transmission ?? ""}
+                <Link
+                  className={
+                    !query.fuel ? "category-chip selected" : "category-chip"
+                  }
+                  href={categoryLink("fuel")}
                 >
-                  <option value="">Any transmission</option>
-                  {transmissionCategories.map((type) => (
-                    <option key={type}>{type}</option>
+                  <CarFront size={18} />
+                  All listings
+                </Link>
+                {fuelCategories.map((fuel) => (
+                  <Link
+                    key={fuel}
+                    className={
+                      query.fuel === fuel
+                        ? "category-chip selected"
+                        : "category-chip"
+                    }
+                    href={categoryLink("fuel", fuel)}
+                  >
+                    <Fuel size={17} />
+                    {fuel}
+                  </Link>
+                ))}
+                {transmissionCategories.map((transmission) => (
+                  <Link
+                    key={transmission}
+                    className={
+                      query.transmission === transmission
+                        ? "category-chip selected"
+                        : "category-chip"
+                    }
+                    href={categoryLink("transmission", transmission)}
+                  >
+                    <Gauge size={17} />
+                    {transmission}
+                  </Link>
+                ))}
+              </div>
+
+              <form
+                className="vehicle-search panel"
+                action="/vehicles"
+                method="get"
+              >
+                <div className="fields">
+                  <label className="field vehicle-query">
+                    Search make, model or details
+                    <input
+                      name="q"
+                      type="search"
+                      defaultValue={query.q}
+                      placeholder="For example, Toyota Corolla"
+                      maxLength={60}
+                    />
+                  </label>
+                  <label className="field">
+                    Fuel type
+                    <select name="fuel" defaultValue={query.fuel ?? ""}>
+                      <option value="">Any fuel</option>
+                      {fuelCategories.map((fuel) => (
+                        <option key={fuel}>{fuel}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="field">
+                    Transmission
+                    <select
+                      name="transmission"
+                      defaultValue={query.transmission ?? ""}
+                    >
+                      <option value="">Any transmission</option>
+                      {transmissionCategories.map((type) => (
+                        <option key={type}>{type}</option>
+                      ))}
+                    </select>
+                  </label>
+                  {filters.map(([name, label]) => (
+                    <label className="field" key={name}>
+                      {label}
+                      <input
+                        name={name}
+                        inputMode="numeric"
+                        defaultValue={query[name]}
+                        maxLength={10}
+                      />
+                    </label>
                   ))}
-                </select>
-              </label>
-              {filters.map(([name, label]) => (
-                <label className="field" key={name}>
-                  {label}
+                  <label className="field">
+                    Availability
+                    <select
+                      name="availability"
+                      defaultValue={query.availability ?? ""}
+                    >
+                      <option value="">Any status</option>
+                      <option>Available</option>
+                      <option>Reserved</option>
+                      <option>Sold</option>
+                    </select>
+                  </label>
                   <input
-                    name={name}
-                    inputMode="numeric"
-                    defaultValue={query[name]}
-                    maxLength={10}
+                    type="hidden"
+                    name="currency"
+                    value={query.currency ?? "ZAR"}
                   />
-                </label>
-              ))}
-              <label className="field">
-                Availability
-                <select
-                  name="availability"
-                  defaultValue={query.availability ?? ""}
-                >
-                  <option value="">Any status</option>
-                  <option>Available</option>
-                  <option>Reserved</option>
-                  <option>Sold</option>
-                </select>
-              </label>
-              <input
-                type="hidden"
-                name="currency"
-                value={query.currency ?? "ZAR"}
-              />
-            </div>
-            <div className="actions">
-              <button className="button blue">
-                Search vehicles <ArrowRight size={16} />
-              </button>
-              <Link className="button" href="/vehicles">
-                Clear filters
-              </Link>
-            </div>
-          </form>
+                </div>
+                <div className="actions">
+                  <button className="button blue">
+                    Search vehicles <ArrowRight size={16} />
+                  </button>
+                  <Link className="button" href="/vehicles">
+                    Clear filters
+                  </Link>
+                </div>
+              </form>
 
-          <div className="vehicle-results-head">
-            <h2>Published listings</h2>
-            {filtered && <p>Results for your selected filters</p>}
-          </div>
+              <div className="vehicle-results-head">
+                <h2>Vehicle listings</h2>
+                {filtered && <p>Results for your selected filters</p>}
+              </div>
+            </>
+          )}
           <VehicleCards vehicles={vehicles} filtered={filtered} />
           <nav
             className="vehicle-pagination"
@@ -205,22 +209,24 @@ export default async function Marketplace({
           </nav>
         </div>
       </section>
-      <section className="section soft sourcing-section">
-        <div className="shell sourcing-inner">
-          <div>
-            <h2>Tell us what the right vehicle looks like for you.</h2>
+      {!!vehicles?.length && (
+        <section className="section soft sourcing-section">
+          <div className="shell sourcing-inner">
+            <div>
+              <h2>Need a different vehicle?</h2>
+            </div>
+            <div>
+              <p>
+                Share the make, model, budget and any preferences. We’ll open
+                the Motor Vehicles enquiry form with that division selected.
+              </p>
+              <Link className="button gold" href="/quote?division=vehicles">
+                Ask about sourcing <ArrowRight size={16} />
+              </Link>
+            </div>
           </div>
-          <div>
-            <p>
-              Share the make, model, budget and any preferences. We’ll open the
-              Motor Vehicles enquiry form with that division selected.
-            </p>
-            <Link className="button gold" href="/quote?division=vehicles">
-              Ask about sourcing <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }

@@ -16,11 +16,12 @@ export default function Services() {
       <section className="service-index-hero">
         <div className="shell service-index-hero-inner">
           <div className="service-index-copy">
-            <p className="eyebrow">Five divisions · one starting point</p>
-            <h1>Five services for plans that cross borders.</h1>
+            <p className="eyebrow">Our five divisions</p>
+            <h1>Find the right service</h1>
             <p className="service-index-description">
-              Compare the divisions, then open the service page that best matches
-              your travel, relocation, vehicle, freight or trade request.
+              Compare the divisions, then open the service page that best
+              matches your travel, relocation, vehicle, freight or trade
+              request.
             </p>
             <div className="actions">
               <a className="button gold" href="#service-selector">
@@ -30,17 +31,20 @@ export default function Services() {
                 Start an enquiry
               </Link>
             </div>
-            <p className="service-index-note">
-              Five specialist divisions, with a clear enquiry path for each.
-            </p>
           </div>
-          <div className="service-index-globe service-globe-crop" aria-hidden="true">
+          <div
+            className="service-index-globe service-globe-crop"
+            aria-hidden="true"
+          >
             <MovingGlobe haloClearance />
           </div>
         </div>
       </section>
 
-      <section id="service-selector" className="section services service-index-selector">
+      <section
+        id="service-selector"
+        className="section services service-index-selector"
+      >
         <div className="shell">
           <div className="section-head section-head-wide">
             <div>
@@ -79,7 +83,9 @@ export default function Services() {
               <span>02</span>
               <div>
                 <h3>Share the essentials</h3>
-                <p>The enquiry form asks for details that match your request.</p>
+                <p>
+                  The enquiry form asks for details that match your request.
+                </p>
               </div>
             </li>
             <li>

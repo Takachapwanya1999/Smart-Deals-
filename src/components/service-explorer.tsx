@@ -23,15 +23,25 @@ const icons: Record<string, LucideIcon> = {
   trade: BriefcaseBusiness,
 };
 
-export function ServiceExplorer({ showOfferings = false }: { showOfferings?: boolean }) {
+export function ServiceExplorer({
+  showOfferings = false,
+}: {
+  showOfferings?: boolean;
+}) {
   const [activeId, setActiveId] = useState(services[0].id);
   const activeService = services.find((service) => service.id === activeId)!;
   const activeImage = serviceCardImages[activeService.id];
   const Icon = icons[activeService.id];
 
   return (
-    <div className={`service-explorer${showOfferings ? " service-explorer-detailed" : ""}`}>
-      <div className="service-picker" role="group" aria-label="Choose a service">
+    <div
+      className={`service-explorer${showOfferings ? " service-explorer-detailed" : ""}`}
+    >
+      <div
+        className="service-picker"
+        role="group"
+        aria-label="Choose a service"
+      >
         {services.map((service) => {
           const ServiceIcon = icons[service.id];
           const selected = service.id === activeId;
@@ -48,19 +58,27 @@ export function ServiceExplorer({ showOfferings = false }: { showOfferings?: boo
                 <ServiceIcon size={19} strokeWidth={1.7} aria-hidden="true" />
               </span>
               <span className="service-choice-name">{service.name}</span>
-              <ArrowRight className="service-choice-arrow" size={17} aria-hidden="true" />
+              <ArrowRight
+                className="service-choice-arrow"
+                size={17}
+                aria-hidden="true"
+              />
             </button>
           );
         })}
       </div>
 
-      <article className="plan-feature" id="selected-service" aria-live="polite" aria-atomic="true">
+      <article
+        className="plan-feature"
+        id="selected-service"
+        aria-live="polite"
+        aria-atomic="true"
+      >
         <div className="plan-feature-image" key={activeService.id}>
           <Image
             src={activeImage.src}
             alt={activeImage.alt}
             fill
-            priority
             sizes="(max-width: 700px) 100vw, 58vw"
           />
           <span className="plan-feature-image-mark">
@@ -71,14 +89,18 @@ export function ServiceExplorer({ showOfferings = false }: { showOfferings?: boo
           <h3>{activeService.name}</h3>
           <p>{activeService.description}</p>
           {showOfferings && (
-            <ul className="plan-feature-offerings" aria-label={`${activeService.name} support includes`}>
+            <ul
+              className="plan-feature-offerings"
+              aria-label={`${activeService.name} support includes`}
+            >
               {activeService.offerings.map((offering) => (
                 <li key={offering}>{offering}</li>
               ))}
             </ul>
           )}
           <Link href={`/services/${activeService.slug}`}>
-            Explore service<span className="sr-only">: {activeService.name}</span>
+            Explore service
+            <span className="sr-only">: {activeService.name}</span>
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>

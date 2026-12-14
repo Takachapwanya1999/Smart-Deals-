@@ -1,3 +1,5 @@
+import { intakeAvailable } from "@/lib/db";
+import { EnquiryOptions } from "@/components/enquiry-options";
 import { PageIntro } from "@/components/site";
 import { Intake } from "@/components/intake";
 export const metadata = {
@@ -11,17 +13,29 @@ export default async function Quote({
 }: {
   searchParams: Promise<{ division?: string; vehicle?: string }>;
 }) {
-  const { division, vehicle } = await searchParams;
+  const params = await searchParams;
+  const division = typeof params.division === "string" ? params.division : "";
+  const vehicle =
+    typeof params.vehicle === "string" ? params.vehicle.slice(0, 180) : "";
+  const online = intakeAvailable();
   return (
     <>
       <PageIntro
         label="Service Enquiry"
-        title="Tell us what you need help with."
-        description="Choose the closest service division and share the details requested in the form. The team can use them to understand your enquiry and discuss what comes next."
+        title="Start an enquiry"
+        description={
+          online
+            ? "Select a service and tell us about your plans. All fields are required unless marked optional."
+            : undefined
+        }
       />
       <section className="section">
         <div className="shell prose">
-          <Intake initial={division} vehicle={vehicle} />
+          {online ? (
+            <Intake initial={division} vehicle={vehicle} />
+          ) : (
+            <EnquiryOptions division={division} vehicle={vehicle} />
+          )}
         </div>
       </section>
     </>

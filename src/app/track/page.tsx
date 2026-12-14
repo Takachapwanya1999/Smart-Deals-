@@ -16,6 +16,18 @@ export default async function Track({
 }) {
   const q = await searchParams;
   const db = await sessionDb();
+  if (!db)
+    return (
+      <section className="section">
+        <div className="shell stack">
+          <h1>Request tracking is temporarily unavailable</h1>
+          <p>Keep your reference for when tracking is back online.</p>
+          <Link className="text-link" href="/contact">
+            Contact the team
+          </Link>
+        </div>
+      </section>
+    );
   const user = (await db?.auth.getUser())?.data.user;
   const ref =
     typeof q.reference === "string" ? q.reference.trim().toUpperCase() : "";

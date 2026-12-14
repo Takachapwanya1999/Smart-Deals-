@@ -1,5 +1,8 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
+import { connection } from "next/server";
+import { canAcceptEnquiries } from "./enquiry-availability";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { createSessionClient, supabaseConfig } from "./supabase";
 
@@ -10,7 +13,16 @@ export function publicDb() {
   return createClient(config.url, config.key, {
     auth: { persistSession: false },
     global: {
-      fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }),
+      fetch: (input, init) => {
+        const deadline = AbortSignal.timeout(4500);
+        return fetch(input, {
+          ...init,
+          cache: "no-store",
+          signal: init?.signal
+            ? AbortSignal.any([init.signal, deadline])
+            : deadline,
+        });
+      },
     },
   });
 }
@@ -31,6 +43,17 @@ export async function sessionDb() {
     },
   });
 }
+export function intakeAvailable() {
+  return canAcceptEnquiries({
+    url: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    serviceKey: process.env.SUPABASE_SECRET_KEY,
+    rateSecret: process.env.INTAKE_RATE_SECRET,
+    siteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+    captchaSecret: process.env.TURNSTILE_SECRET_KEY,
+    production: process.env.NODE_ENV === "production",
+  });
+}
+
 export function serviceDb() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;
@@ -59,13 +82,32 @@ export const currency = (amount: number, code = "ZAR") =>
   new Intl.NumberFormat("en-ZA", { style: "currency", currency: code }).format(
     amount,
   );
+export type VehicleSummary = Pick<
+  Vehicle,
+  | "id"
+  | "make"
+  | "model"
+  | "year"
+  | "images"
+  | "mileage"
+  | "transmission"
+  | "availability"
+  | "price"
+  | "currency"
+>;
+
 export async function listVehicles(
   limit = 30,
   filter: Record<string, string> = {},
 ) {
   const db = publicDb();
   if (!db) return [];
-  let query = db.from("vehicles").select("*").eq("published", true);
+  let query = db
+    .from("vehicles")
+    .select(
+      "id,make,model,year,images,mileage,transmission,availability,price,currency",
+    )
+    .eq("published", true);
   for (const key of ["make", "model"] as const)
     if (filter[key])
       query = query.ilike(
@@ -115,13 +157,38 @@ export async function listVehicles(
     });
     return null;
   }
-  return (data ?? []) as Vehicle[];
+  return (data ?? []) as VehicleSummary[];
 }
-export async function readSettings() {
+export const readSettings = cache(async () => {
+  // Dokploy injects optional public contact details at runtime.
+  await connection();
   const db = publicDb();
-  if (!db) return {} as Record<string, string>;
-  const { data } = await db.from("settings").select("key,value");
-  return Object.fromEntries(
+  const result = await db
+    ?.from("settings")
+    .select("key,value")
+    .in("key", [
+      "email",
+      "phone",
+      "whatsapp",
+      "address",
+      "hours",
+      "map",
+      "linkedin",
+      "facebook",
+    ]);
+  const data = result?.data;
+  const settings = Object.fromEntries(
     (data ?? []).map((row) => [row.key, row.value]),
   ) as Record<string, string>;
-}
+  const email = process.env.PUBLIC_CONTACT_EMAIL?.trim();
+  const whatsapp = process.env.PUBLIC_CONTACT_WHATSAPP?.replace(/\D/g, "");
+  if (
+    !settings.email &&
+    email &&
+    /^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(email)
+  )
+    settings.email = email;
+  if (!settings.whatsapp && whatsapp && /^[1-9]\d{6,14}$/.test(whatsapp))
+    settings.whatsapp = whatsapp;
+  return settings;
+});

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CarFront } from "lucide-react";
-import { currency, type Vehicle } from "@/lib/db";
+import { currency, type VehicleSummary } from "@/lib/db";
 export function VehiclePhoto({ src, alt }: { src?: string; alt: string }) {
   let safe: string | undefined;
   try {
@@ -30,18 +30,34 @@ export function VehicleCards({
   vehicles,
   filtered = false,
 }: {
-  vehicles: Vehicle[] | null;
+  vehicles: VehicleSummary[] | null;
   filtered?: boolean;
 }) {
   if (!vehicles?.length)
     return (
       <div className="vehicle-empty">
-        <span className="vehicle-empty-icon"><CarFront size={29} aria-hidden="true" /></span>
+        <span className="vehicle-empty-icon">
+          <CarFront size={29} aria-hidden="true" />
+        </span>
         <div>
-          <h3>{vehicles === null ? "Listings are temporarily unavailable." : filtered ? "No vehicles match those filters." : "No vehicles are listed just yet."}</h3>
-          <p>{vehicles === null ? "You can still tell us what you are looking for and the Motor Vehicles team can review your sourcing request." : filtered ? "Try another make, model or filter, or tell us the vehicle you are searching for." : "When listings are published, you can search them here. In the meantime, send a sourcing request with the make, model and budget you have in mind."}</p>
+          <h3>
+            {vehicles === null
+              ? "Listings are temporarily unavailable."
+              : filtered
+                ? "No vehicles match those filters."
+                : "Looking for a specific vehicle?"}
+          </h3>
+          <p>
+            {vehicles === null
+              ? "You can still tell us what you are looking for and the Motor Vehicles team can review your sourcing request."
+              : filtered
+                ? "Try another make, model or filter, or tell us the vehicle you are searching for."
+                : "There are no listings today. Tell us the make, model and budget you have in mind for a sourcing request."}
+          </p>
         </div>
-        <Link className="button blue" href="/quote?division=vehicles">Ask about vehicle sourcing <ArrowRight size={16} /></Link>
+        <Link className="button blue" href="/quote?division=vehicles">
+          Request a vehicle <ArrowRight size={16} />
+        </Link>
       </div>
     );
   return (

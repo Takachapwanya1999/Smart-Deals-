@@ -95,7 +95,12 @@ export default async function Portal({
         <div className="shell stack">
           <Notice notice={notice} />
           {!user ? (
-            <p className="notice">Client accounts are currently unavailable.</p>
+            <p className="notice">
+              Client accounts are currently unavailable.{" "}
+              <Link href="/contact" className="text-link">
+                Contact the team
+              </Link>
+            </p>
           ) : (
             <Workspace userId={user.id} email={user.email ?? ""} />
           )}

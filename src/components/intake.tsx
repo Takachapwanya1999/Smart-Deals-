@@ -28,7 +28,26 @@ export function Input({ field, value }: { field: Field; value?: string }) {
           name={field.name}
           type={field.type ?? "text"}
           defaultValue={value}
-          maxLength={600}
+          autoComplete={
+            field.name === "fullName"
+              ? "name"
+              : field.name === "email"
+                ? "email"
+                : field.name === "phone"
+                  ? "tel"
+                  : field.name === "country"
+                    ? "country-name"
+                    : undefined
+          }
+          maxLength={
+            field.name === "phone"
+              ? 30
+              : field.name === "email"
+                ? 254
+                : ["country", "fullName"].includes(field.name)
+                  ? 180
+                  : 600
+          }
           required={!field.optional}
           step={
             field.type === "number"
@@ -71,8 +90,12 @@ export function Intake({
   return (
     <form
       className="form panel"
+      method="post"
+      action="/api/enquiries"
+      aria-busy={busy}
       onSubmit={async (event) => {
         event.preventDefault();
+        if (busy) return;
         const form = new FormData(event.currentTarget);
         const value = (key: string) => String(form.get(key) ?? "");
         setBusy(true);
@@ -80,6 +103,7 @@ export function Intake({
         try {
           const response = await fetch("/api/enquiries", {
             method: "POST",
+            signal: AbortSignal.timeout(30000),
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               fullName: value("fullName"),
@@ -97,14 +121,22 @@ export function Intake({
               ),
             }),
           });
-          setResult(await response.json());
+          const result = await response.json();
+          if (!result?.error && !result?.reference)
+            throw new Error("Missing enquiry result");
+          setResult(result);
           if (!response.ok && captcha)
             (
               window as Window & { turnstile?: { reset: () => void } }
             ).turnstile?.reset();
         } catch {
+          if (captcha)
+            (
+              window as Window & { turnstile?: { reset: () => void } }
+            ).turnstile?.reset();
           setResult({
-            error: "We could not reach the server. Please try again.",
+            error:
+              "We couldn’t confirm submission. Check for a confirmation email before trying again.",
           });
         } finally {
           setBusy(false);
@@ -127,7 +159,11 @@ export function Intake({
               name="division"
               required
               value={division}
-              onChange={(event) => setDivision(event.target.value)}
+              disabled={busy}
+              onChange={(event) => {
+                setDivision(event.target.value);
+                setResult({});
+              }}
             >
               <option value="">Choose a division</option>
               {services.map((s) => (
@@ -182,8 +218,8 @@ export function Intake({
               <input type="checkbox" name="consent" required />
               <span>
                 I have read the Privacy Policy and consent to Smart Deals Global
-                (Pty) Ltd using my personal information to assess, respond to and
-                manage this enquiry.
+                (Pty) Ltd using my personal information to assess, respond to
+                and manage this enquiry.
               </span>
             </label>
           </div>
