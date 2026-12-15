@@ -180,6 +180,7 @@ export const readSettings = cache(async () => {
   const settings = Object.fromEntries(
     (data ?? []).map((row) => [row.key, row.value]),
   ) as Record<string, string>;
+  if (!settings.phone?.trim()) settings.phone = "0818480896";
   const email = process.env.PUBLIC_CONTACT_EMAIL?.trim();
   const whatsapp = process.env.PUBLIC_CONTACT_WHATSAPP?.replace(/\D/g, "");
   if (
