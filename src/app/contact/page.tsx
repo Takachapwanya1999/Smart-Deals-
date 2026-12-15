@@ -6,7 +6,7 @@ import {
   Clock3,
   Mail,
   MapPin,
-  Phone,
+  Smartphone,
   MessageCircle,
 } from "lucide-react";
 import { PageIntro } from "@/components/site";
@@ -42,10 +42,10 @@ export default async function Contact() {
     ...(settings.phone
       ? [
           {
-            label: "Telephone",
+            label: "Mobile",
             value: settings.phone,
             href: `tel:${settings.phone}`,
-            icon: Phone,
+            icon: Smartphone,
           },
         ]
       : []),

@@ -95,7 +95,7 @@ export function fullGuide(
   ];
   for (const [key, label] of [
     ["email", "Email"],
-    ["phone", "Telephone"],
+    ["phone", "Mobile"],
     ["whatsapp", "WhatsApp"],
     ["address", "Office"],
     ["hours", "Opening hours"],

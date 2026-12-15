@@ -6,7 +6,7 @@ import { staffSession } from "@/lib/staff";
 import { management, staffRoles } from "@/lib/roles";
 const settings = [
   ["email", "Email"],
-  ["phone", "Telephone"],
+  ["phone", "Mobile"],
   ["whatsapp", "WhatsApp number"],
   ["hours", "Operating hours"],
   ["address", "Office address"],
