@@ -24,6 +24,16 @@ const config: NextConfig = {
         ],
       },
       {
+        // Unhashed public artwork and fonts may change between releases.
+        source: "/assets/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, must-revalidate",
+          },
+        ],
+      },
+      {
         source: "/:section(portal|admin|auth|api|track)/:path*",
         headers: [{ key: "Cache-Control", value: "private, no-store" }],
       },

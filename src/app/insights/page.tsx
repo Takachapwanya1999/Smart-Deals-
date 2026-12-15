@@ -1,3 +1,7 @@
+import { publicMetadata } from "@/lib/discovery";
+import { guideCopy } from "@/lib/guide-copy";
+import { Suspense } from "react";
+import { ResourcesLoading } from "@/components/skeletons";
 import Link from "next/link";
 import { ArrowRight, CircleHelp } from "lucide-react";
 import { MovingGlobe } from "@/components/moving-globe";
@@ -6,48 +10,13 @@ import { publicDb } from "@/lib/db";
 import { services } from "@/lib/catalogue";
 import { serviceCardImages } from "@/lib/service-images";
 
-export const metadata = {
-  title: "Insights & Resources",
-  description:
-    "Practical preparation guides for relocation, travel, vehicles, freight and international trade enquiries.",
-  alternates: { canonical: "/insights" },
-};
+export const metadata = publicMetadata(
+  "/insights",
+  "Travel, Relocation, Vehicle & Trade Guides",
+  "Practical preparation guides for relocation, travel, vehicles, freight and international trade enquiries.",
+);
 
-const guideCopy: Record<string, { title: string; summary: string }> = {
-  immigration: {
-    title: "Prepare for a relocation conversation",
-    summary:
-      "Start with your destination, the move you are planning and the questions you need answered. Keep identity documents for verified secure submission.",
-  },
-  travel: {
-    title: "Get your travel details together",
-    summary:
-      "Note departure and destination cities, dates, traveller numbers, preferred class and the parts of the itinerary that can change.",
-  },
-  vehicles: {
-    title: "Describe the vehicle you are looking for",
-    summary:
-      "Make a note of the make, model, approximate budget, condition preferences and any marketplace listing reference.",
-  },
-  logistics: {
-    title: "Outline a freight or transport request",
-    summary:
-      "Gather origin and destination, collection and delivery details, cargo description, weight, dimensions and preferred transport method.",
-  },
-  trade: {
-    title: "Prepare an import or export enquiry",
-    summary:
-      "Write down the product, quantity, origin, destination, expected value and timeframe. Include any documentation requirements you already know.",
-  },
-};
-
-export default async function Insights() {
-  const { data } =
-    (await publicDb()
-      ?.from("content")
-      .select("slug,title")
-      .eq("published", true)
-      .order("title")) ?? {};
+export default function Insights() {
   const guides = services.map((service) => {
     const guide = guideCopy[service.id];
     return {
@@ -121,15 +90,35 @@ export default async function Insights() {
               <span>Privacy Policy</span>
               <ArrowRight size={16} />
             </Link>
-            {data?.map((item) => (
-              <Link key={item.slug} href={`/insights/${item.slug}`}>
-                <span>{item.title}</span>
-                <ArrowRight size={16} />
-              </Link>
-            ))}
+            <Suspense fallback={<ResourcesLoading />}>
+              <PublishedResources />
+            </Suspense>
           </div>
         </div>
       </section>
+    </>
+  );
+}
+
+async function PublishedResources() {
+  const { data } =
+    (await publicDb()
+      ?.from("content")
+      .select("slug,title")
+      .eq("published", true)
+      .order("title")) ?? {};
+  return (
+    <>
+      {data?.map((item) => (
+        <Link
+          data-public-entry=""
+          key={item.slug}
+          href={`/insights/${item.slug}`}
+        >
+          <span>{item.title}</span>
+          <ArrowRight size={16} />
+        </Link>
+      ))}
     </>
   );
 }

@@ -7,7 +7,7 @@ export const metadata = {
   title: "Track Your Request",
   description:
     "Verify your account to view genuine application and shipment progress.",
-  alternates: { canonical: "/track" },
+  robots: { index: false, follow: false },
 };
 export default async function Track({
   searchParams,

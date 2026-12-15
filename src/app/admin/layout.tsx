@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { WorkspaceLoading } from "@/components/skeletons";
 import { PageIntro } from "@/components/site";
 import { staffSession } from "@/lib/staff";
 import { finance, management, operates } from "@/lib/roles";
@@ -6,11 +8,18 @@ export const metadata = {
   title: "Administration",
   robots: { index: false, follow: false },
 };
-export default async function AdminLayout({
+export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  return (
+    <Suspense fallback={<WorkspaceLoading />}>
+      <StaffWorkspace>{children}</StaffWorkspace>
+    </Suspense>
+  );
+}
+async function StaffWorkspace({ children }: { children: React.ReactNode }) {
   const { role } = await staffSession();
   return (
     <>

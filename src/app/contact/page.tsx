@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/discovery";
 import { EnquiryOptions } from "@/components/enquiry-options";
 import Link from "next/link";
 import {
@@ -13,12 +14,11 @@ import { Intake } from "@/components/intake";
 import { readSettings, intakeAvailable } from "@/lib/db";
 import { services } from "@/lib/catalogue";
 
-export const metadata = {
-  title: "Contact Us",
-  description:
-    "Contact Smart Deals Global about relocation, travel, motor vehicles, logistics and international trade.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = publicMetadata(
+  "/contact",
+  "Contact Us",
+  "Contact Smart Deals Global about relocation, travel, motor vehicles, logistics and international trade.",
+);
 
 export default async function Contact() {
   const settings = await readSettings();

@@ -1,3 +1,5 @@
+import { absolute, detailGraph, organisationId, publicMetadata } from "@/lib/discovery";
+import { StructuredData } from "@/components/structured-data";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -60,11 +62,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
   return service
-    ? {
-        title: service.name,
-        description: service.description,
-        alternates: { canonical: "/services/" + slug },
-      }
+    ? publicMetadata("/services/" + slug, service.searchTitle, service.description)
     : {};
 }
 
@@ -77,8 +75,13 @@ export default async function ServicePage({
   const service = services.find((item) => item.slug === slug);
   if (!service) notFound();
   const story = serviceStories[service.id];
+  const path = "/services/" + service.slug;
   return (
     <>
+      <StructuredData graph={detailGraph("Services",service.name,path,{
+        "@type":"Service", "@id":absolute(path+"#service"),
+        serviceType:service.name, description:service.description,provider:{"@id":organisationId}
+      })} />
       <section className={`service-detail-hero service-detail-hero-${service.id}`}>
         <div className="shell service-detail-hero-inner">
           <div className="service-detail-hero-copy">

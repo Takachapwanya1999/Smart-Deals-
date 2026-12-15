@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { BrowseLink } from "@/components/browse-link";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -98,11 +98,11 @@ export function ServiceExplorer({
               ))}
             </ul>
           )}
-          <Link href={`/services/${activeService.slug}`}>
+          <BrowseLink href={`/services/${activeService.slug}`}>
             Explore service
             <span className="sr-only">: {activeService.name}</span>
             <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          </BrowseLink>
         </div>
       </article>
     </div>

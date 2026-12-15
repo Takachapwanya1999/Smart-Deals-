@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { BrowseLink } from "@/components/browse-link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
@@ -70,13 +70,9 @@ export function Navigation({
 }) {
   const path = usePathname();
   const item = ([name, href]: string[]) => (
-    <Link
-      key={href}
-      href={href}
-      aria-current={path === href ? "page" : undefined}
-    >
+    <BrowseLink key={href} href={href} current={path === href}>
       {name}
-    </Link>
+    </BrowseLink>
   );
   return (
     <>
@@ -89,9 +85,9 @@ export function Navigation({
         </MenuPanel>
         {links.map(item)}
       </nav>
-      <Link href="/quote" className="button gold nav-quote">
+      <BrowseLink href="/quote" className="button gold nav-quote">
         Start an enquiry <ArrowRight size={16} />
-      </Link>
+      </BrowseLink>
       <MenuPanel mobile>
         <nav aria-label="Mobile navigation">
           {item(["Services", "/services"])}

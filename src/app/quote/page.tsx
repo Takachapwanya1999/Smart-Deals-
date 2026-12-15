@@ -1,13 +1,13 @@
+import { publicMetadata } from "@/lib/discovery";
 import { intakeAvailable } from "@/lib/db";
 import { EnquiryOptions } from "@/components/enquiry-options";
 import { PageIntro } from "@/components/site";
 import { Intake } from "@/components/intake";
-export const metadata = {
-  title: "Start an Enquiry",
-  description:
-    "Tell Smart Deals Global what you need help with and share the details for your service enquiry.",
-  alternates: { canonical: "/quote" },
-};
+export const metadata = publicMetadata(
+  "/quote",
+  "Start a Service Enquiry",
+  "Tell Smart Deals Global what you need help with and share the details for your service enquiry.",
+);
 export default async function Quote({
   searchParams,
 }: {
@@ -29,7 +29,7 @@ export default async function Quote({
             : undefined
         }
       />
-      <section className="section">
+      <section className="section" data-public-page="">
         <div className="shell prose">
           {online ? (
             <Intake initial={division} vehicle={vehicle} />

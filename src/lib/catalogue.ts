@@ -60,10 +60,11 @@ export const services = [
     id: "immigration",
     name: "Immigration & Relocation",
     slug: "immigration-relocation",
+    searchTitle: "Immigration, Visa & Relocation Support",
     title: "Build Your Future Beyond Borders.",
     tagline: "Build Your Future.",
     description:
-      "Practical support for the paperwork and planning behind an international move.",
+      "Get help preparing visa documents, coordinating appointments and planning your relocation to South Africa or abroad.",
     offerings: [
       "Visa application administration enquiries",
       "Document preparation and checklists",
@@ -96,10 +97,11 @@ export const services = [
     id: "travel",
     name: "Travel & Mobility",
     slug: "travel-mobility",
+    searchTitle: "Flights, Accommodation & Travel Planning",
     title: "Explore More. Travel with Confidence.",
     tagline: "Explore More.",
     description:
-      "Plan international and domestic journeys around your itinerary, priorities and budget.",
+      "Plan domestic and international trips with help arranging flights, accommodation, airport transfers and group travel.",
     offerings: [
       "Flight booking assistance",
       "Accommodation assistance",
@@ -132,10 +134,11 @@ export const services = [
     id: "vehicles",
     name: "Motor Vehicles",
     slug: "motor-vehicles",
+    searchTitle: "Vehicle Sourcing, Imports & Transport",
     title: "Drive Your Dreams.",
     tagline: "Drive Your Dreams.",
     description:
-      "Explore available vehicles or request sourcing and procurement support for a specific model.",
+      "Browse published vehicle listings or ask for help sourcing, importing, exporting or transporting a specific vehicle.",
     offerings: [
       "Vehicle sourcing and sales",
       "Vehicle import and export coordination",
@@ -157,10 +160,11 @@ export const services = [
     id: "logistics",
     name: "Logistics & Clearing",
     slug: "logistics-clearing",
+    searchTitle: "Freight, Logistics & Customs Clearing",
     title: "From Origin to Destination.",
     tagline: "From Origin to Destination.",
     description:
-      "Coordinate cargo movement, freight documentation and customs requirements across borders.",
+      "Plan road, air or sea freight with help coordinating cross-border transport, cargo handling and customs clearance.",
     offerings: [
       "Road, air and sea freight",
       "Cross-border transportation",
@@ -188,10 +192,11 @@ export const services = [
     id: "trade",
     name: "Import & Export",
     slug: "import-export",
+    searchTitle: "Import, Export & Product Sourcing",
     title: "Global Trade. Local Support.",
     tagline: "Global Trade. Local Support.",
     description:
-      "Get practical support with sourcing, trade documentation and cross-border shipments.",
+      "Get help sourcing products, coordinating suppliers and preparing import and export documents for international shipments.",
     offerings: [
       "International product sourcing",
       "Supplier and procurement coordination",
@@ -219,6 +224,7 @@ export const services = [
   id: "immigration" | "travel" | "vehicles" | "logistics" | "trade";
   name: string;
   slug: string;
+  searchTitle: string;
   title: string;
   tagline: string;
   description: string;
@@ -228,7 +234,10 @@ export const services = [
   answer: string;
 }[];
 export const company = {
+  brand: "Smart Deals Global",
   name: "Smart Deals Global (Pty) Ltd",
+  description:
+    "Smart Deals Global helps people and businesses plan relocations, arrange travel, source vehicles, move freight and manage imports and exports.",
   slogan: "Moving People. Moving Goods. Moving Opportunities.",
 };
 export const stages = [

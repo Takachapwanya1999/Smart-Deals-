@@ -1,26 +1,19 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/brand";
-import { services } from "@/lib/catalogue";
-import { publicDb } from "@/lib/db";
+import { absolute, divisionPages, publicPages } from "@/lib/discovery";
+import { publicDirectory } from "@/lib/public-directory";
+
+// The anonymous publication list can change after the deployment build.
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const url = siteUrl();
-  if (!url) return [];
-  const db = publicDb();
-  const [vehicles, articles] = await Promise.all([
-    db?.from("vehicles").select("id").eq("published", true),
-    db?.from("content").select("slug").eq("published", true),
-  ]);
+  const entries = await publicDirectory();
   return [
-    "/",
-    "/services",
-    "/about",
-    "/quote",
-    "/contact",
-    "/vehicles",
-    "/track",
-    "/insights",
-    ...services.map((s) => "/services/" + s.slug),
-    ...(vehicles?.data ?? []).map((v) => "/vehicles/" + v.id),
-    ...(articles?.data ?? []).map((a) => "/insights/" + a.slug),
-  ].map((path) => ({ url: new URL(path, url).href }));
+    ...[...publicPages, ...divisionPages].map((page) => ({
+      url: absolute(page.path),
+    })),
+    ...entries.map(({ path, lastModified }) => ({
+      url: absolute(path),
+      lastModified,
+    })),
+  ];
 }

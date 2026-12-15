@@ -16,6 +16,7 @@ The public website helps people and businesses find the right support for immigr
 ## Content and voice
 
 - Keep the existing public page copy, service content, routes and data behavior while applying this visual direction.
+- Use Smart Deals Global as the public brand and Smart Deals Global (Pty) Ltd as the registered name. Name the actual services in page descriptions. Keep the footer’s “Site guide (text)” link available to visitors who prefer a plain-text summary. The web pages and public text guides share service descriptions, checklists and FAQs.
 - Use plain, direct English. Name the service, visitor need, next step, and any requirement explicitly.
 - Do not claim prices, turnaround times, destinations, credentials, success rates, guarantees, partnerships or testimonials unless approved source material supplies them.
 - Preserve caveats about immigration decisions and verified account access to request progress. Use South African English and `en-ZA` document language.
@@ -38,6 +39,9 @@ The public website helps people and businesses find the right support for immigr
 - Use a multi-column service selector on wide screens, a compact choice grid on tablets, and full-width touch targets on phones.
 - Do not use scroll hijacking or autoplay video. Support keyboard and touch navigation, visible focus, readable contrast, responsive layouts and labelled controls.
 - Preserve current enquiry validation, service-specific fields, portal access controls, and published-content rules.
+- Keep navigation usable during a page change. Show a layout-matched skeleton with one accessible status message only while content is pending. Reuse the globe poster on service pages and reserve space for fields, photos or records as appropriate. A thin gold line below the header signals loading without implying a percentage.
+- Keep the header in place as the outgoing content fades and the destination settles. Skip the intermediate animation into a skeleton so it cannot hold up the response. Keep vehicle filters stationary, honour reduced motion, and use the native navigation fallback when view transitions are unavailable.
+- Reuse public artwork, font files and globe data for a day in the browser. Prepare links to stable public catalogue pages on intent. Keep account, tracking, staff and API responses out of the HTTP cache.
 
 ## Source of truth and constraints
 

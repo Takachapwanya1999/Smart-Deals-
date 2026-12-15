@@ -1,14 +1,14 @@
+import { publicMetadata } from "@/lib/discovery";
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { MovingGlobe } from "@/components/moving-globe";
 import { ServiceExplorer } from "@/components/service-explorer";
 
-export const metadata = {
-  title: "Services",
-  description:
-    "Compare immigration and relocation, travel, motor vehicle, logistics and international trade services from Smart Deals Global.",
-  alternates: { canonical: "/services" },
-};
+export const metadata = publicMetadata(
+  "/services",
+  "Immigration, Travel, Vehicles & Trade Services",
+  "Compare immigration and relocation, travel, motor vehicle, logistics and international trade services from Smart Deals Global.",
+);
 
 export default function Services() {
   return (

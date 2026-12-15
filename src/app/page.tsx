@@ -1,4 +1,6 @@
+import { StructuredData } from "@/components/structured-data";
 import Link from "next/link";
+import Form from "next/form";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { ArrowRight, CircleCheck, Globe2 } from "lucide-react";
@@ -8,27 +10,19 @@ import { WorldMap } from "@/components/world-map";
 import { MovingGlobe } from "@/components/moving-globe";
 import { configured, listVehicles, publicDb } from "@/lib/db";
 import { company, services } from "@/lib/catalogue";
-import { siteUrl } from "@/lib/brand";
+import { homeGraph, publicMetadata } from "@/lib/discovery";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = publicMetadata(
+  "/",
+  "Smart Deals Global | Immigration, Travel & Trade",
+  company.description,
+);
 
 export default async function Home() {
   if (configured()) await connection();
-  const url = siteUrl()?.origin;
-  const organization = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: company.name,
-    url,
-    slogan: company.slogan,
-    logo: url && url + "/assets/wordmark.webp",
-  }).replace(/</g, "\\u003c");
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: organization }}
-      />
+      <StructuredData graph={homeGraph} />
       <section className="hero hero-home">
         <div className="shell hero-content">
           <p className="hero-kicker">International mobility &amp; trade</p>
@@ -37,11 +31,7 @@ export default async function Home() {
             <br />
             <span>across borders.</span>
           </h1>
-          <p className="hero-description">
-            Plan a relocation, book a trip or move goods overseas. Explore
-            support for travel, immigration, vehicle sourcing, freight and
-            trade.
-          </p>
+          <p className="hero-description">{company.description}</p>
           <div className="actions">
             <a className="button gold" href="#services">
               Find your service <ArrowRight size={18} />
@@ -138,7 +128,7 @@ export default async function Home() {
             <h2>Start your enquiry</h2>
             <p>Choose a service to see your next steps.</p>
           </div>
-          <form action="/quote" method="get" className="home-service-form">
+          <Form action="/quote" className="home-service-form">
             <label className="field">
               Which service do you need?
               <select name="division" defaultValue="" required>
@@ -156,7 +146,7 @@ export default async function Home() {
             <button className="button gold">
               Continue <ArrowRight size={17} />
             </button>
-          </form>
+          </Form>
         </div>
       </section>
     </>

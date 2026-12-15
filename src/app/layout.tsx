@@ -3,16 +3,16 @@ import { Header, Footer } from "@/components/site";
 import { company } from "@/lib/catalogue";
 import { siteUrl } from "@/lib/brand";
 import { AnalyticsConsent } from "@/components/analytics-consent";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import "./globals.css";
+import "./navigation.css";
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
   title: {
-    default: "Smart Deals Global | International Mobility & Trade",
+    default: "Smart Deals Global | Immigration, Travel & Trade",
     template: "%s | Smart Deals Global",
   },
-  description:
-    "Integrated immigration, travel, vehicle sourcing, logistics and international trade support.",
+  description: company.description,
   icons: {
     icon: [
       {
@@ -29,15 +29,17 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: company.name,
-    images: siteUrl() ? ["/assets/social-mobility.jpg"] : undefined,
+    siteName: company.brand,
+    locale: "en_ZA",
+    images: ["/assets/social-mobility.jpg"],
   },
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-ZA">
+    <html lang="en-ZA" data-scroll-behavior="smooth">
       <head>
+        <link rel="describedby" type="text/plain" href="/llms.txt" />
         <link
           rel="preload"
           href="/assets/manrope.woff2"
@@ -51,7 +53,18 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         <Header />
-        <main id="main">{children}</main>
+        <ViewTransition name="page" update="auto" default="none">
+          <main id="main">
+            <noscript>
+              <div className="shell text-guide">
+                <a href="/llms-full.txt">
+                  Read the Smart Deals Global site guide
+                </a>
+              </div>
+            </noscript>
+            {children}
+          </main>
+        </ViewTransition>
         <Suspense fallback={null}>
           <Footer />
         </Suspense>

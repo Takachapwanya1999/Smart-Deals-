@@ -1,3 +1,4 @@
+import { BrowseLink } from "@/components/browse-link";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Globe2, MessageCircle } from "lucide-react";
@@ -45,8 +46,10 @@ export function Header() {
           <span>
             {configured() ? (
               <>
-                <Link href="/track">Track a request</Link>
-                <Link href="/portal">
+                <Link prefetch={false} href="/track">
+                  Track a request
+                </Link>
+                <Link prefetch={false} href="/portal">
                   Client Portal <ArrowRight size={13} />
                 </Link>
               </>
@@ -84,28 +87,28 @@ export async function Footer() {
         <div>
           <h2>Our divisions</h2>
           {services.map((s) => (
-            <Link key={s.id} href={"/services/" + s.slug}>
+            <BrowseLink key={s.id} href={"/services/" + s.slug}>
               {s.name}
-            </Link>
+            </BrowseLink>
           ))}
         </div>
         <div>
           <h2>Smart Deals Global</h2>
           {nav.map(([name, href]) => (
-            <Link key={href} href={href}>
+            <BrowseLink key={href} href={href}>
               {name}
-            </Link>
+            </BrowseLink>
           ))}
           {configured() && (
             <>
-              <Link href="/track">Track a request</Link>
-              <Link href="/portal">Client Portal</Link>
+              <BrowseLink href="/track">Track a request</BrowseLink>
+              <BrowseLink href="/portal">Client Portal</BrowseLink>
             </>
           )}
         </div>
         <div>
           <h2>Start a conversation</h2>
-          <Link href="/quote">Start an enquiry</Link>
+          <BrowseLink href="/quote">Start an enquiry</BrowseLink>
           {settings.email && (
             <a href={"mailto:" + settings.email}>{settings.email}</a>
           )}
@@ -117,8 +120,9 @@ export async function Footer() {
       <div className="shell footer-bottom">
         © {new Date().getFullYear()} {company.name}
         <nav aria-label="Resources and policies">
-          <Link href="/insights">Resources</Link>
-          <Link href="/privacy-policy">Privacy Policy</Link>
+          <BrowseLink href="/insights">Resources</BrowseLink>
+          <a href="/llms-full.txt">Site guide (text)</a>
+          <BrowseLink href="/privacy-policy">Privacy Policy</BrowseLink>
         </nav>
       </div>
       {whatsapp && (
@@ -148,10 +152,10 @@ export function ServiceCards() {
           <div className="card-content">
             <h3>{s.name}</h3>
             <p>{s.description}</p>
-            <Link href={"/services/" + s.slug} prefetch={false}>
+            <BrowseLink href={"/services/" + s.slug}>
               Explore service<span className="sr-only">: {s.name}</span>{" "}
               <ArrowRight size={15} />
-            </Link>
+            </BrowseLink>
           </div>
         </article>
       ))}

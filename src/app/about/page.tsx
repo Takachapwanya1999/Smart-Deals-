@@ -1,13 +1,13 @@
+import { publicMetadata } from "@/lib/discovery";
 import Image from "next/image";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { ServiceCards } from "@/components/site";
 
-export const metadata = {
-  title: "About Us",
-  description:
-    "Learn about Smart Deals Global’s purpose, principles and five business divisions.",
-  alternates: { canonical: "/about" },
-};
+export const metadata = publicMetadata(
+  "/about",
+  "About Our Company",
+  "Learn about Smart Deals Global’s purpose, principles and five business divisions.",
+);
 
 const values = [
   "Integrity",
@@ -82,8 +82,8 @@ export default function About() {
         <div className="shell about-values-row">
           <h2>What guides us</h2>
           <p>
-            We value integrity, professionalism, transparency and
-            accountability in how we discuss and handle each request.
+            We value integrity, professionalism, transparency and accountability
+            in how we discuss and handle each request.
           </p>
           <ul aria-label="Smart Deals Global values">
             {values.map((value) => (

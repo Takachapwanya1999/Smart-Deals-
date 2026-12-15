@@ -7,7 +7,9 @@ export function brandImage() {
     : undefined;
 }
 export function siteUrl() {
-  return process.env.NEXT_PUBLIC_SITE_URL
-    ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
-    : undefined;
+  // Canonicals and public guides must never depend on an incoming Host header.
+  const url = new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://smartdealsglobal.org",
+  );
+  return new URL(url.origin);
 }

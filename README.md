@@ -32,6 +32,16 @@ The built-in image generator produced the source for `public/assets/hero-mobilit
 
 ## Deployment
 
+### Public search and AI discovery
+
+The footer links to the plain-text site guide at `/llms-full.txt`. The shorter `/llms.txt` and its `/llm.txt` alias describe the five divisions and link to the public website. These are read-only resources. No agent key or MCP server is needed. The full guide uses the same catalogue, guide copy and configured public contact channels as the website. Only titles and URLs of published articles and vehicles appear in its directory. Enquiries, references, uploaded documents and private workspaces stay outside the directory.
+
+Set `NEXT_PUBLIC_SITE_URL=https://smartdealsglobal.org` at build time and runtime for the public site. Without that setting, canonical links still use the verified public domain and the robots route blocks other hosts. Avoid setting the production URL for a public preview that should remain uncrawled. The sitemap includes the public pages and currently published articles and vehicles. The draft privacy policy and request tracking stay out of the sitemap.
+
+After an approved release, check the three text routes, `/robots.txt` and `/sitemap.xml` on the public domain. Verify the domain in Google Search Console, submit the sitemap and inspect the home page and one service URL. Check that the hosting layer serves the same public content to ordinary visitors and search crawlers. Search engines decide whether and when to list pages.
+
+### Hosting
+
 The selected production target is a Hostinger VPS. See the [Hostinger VPS runbook](deploy/HOSTINGER.md) for Compose, Caddy, HTTPS, DNS verification and rollback.
 
 On Vercel, configure environment variables before building and attach the verified domain. Direct production query URLs, Open Graph links and sitemap entries depend on `NEXT_PUBLIC_SITE_URL`. Configure Google Search Console using `GOOGLE_SITE_VERIFICATION`. Set `NEXT_PUBLIC_GA_ID` to enable the optional analytics choice. Align request size limits with document policy. Vercel request body limits may require a VPS deployment or a storage-direct quarantine workflow for files above the platform limit.

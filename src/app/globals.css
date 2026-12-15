@@ -2805,5 +2805,3 @@ main { min-height: 60svh; }
 .enquiry-options ul { list-style: disc; padding-left: 20px; line-height: 1.85; }
 .enquiry-options li::marker { color: var(--blue); }
 .contact-layout > *, .contact-channels strong { min-width: 0; overflow-wrap: anywhere; }
-.route-loading { padding-block: 12vh; color: var(--navy); }
-.route-loading::before { display: block; content: ""; margin-bottom: 18px; width: 50px; height: 4px; background: var(--gold); }

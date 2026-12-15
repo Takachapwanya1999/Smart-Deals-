@@ -1,0 +1,334 @@
+/* Keep the site header in place as the page below it changes. */
+::view-transition {
+  pointer-events: none;
+}
+/* Do not crossfade the shared header or hold up a streamed response
+   with an extra transition into its loading state. */
+::view-transition-group(root),
+::view-transition-new(root),
+::view-transition-group(page),
+:root:has(main .pending-view)::view-transition-new(page) {
+  animation: none;
+}
+::view-transition-old(root),
+:root:has(main .pending-view)::view-transition-old(page) {
+  display: none;
+  animation: none;
+}
+::view-transition-old(page),
+::view-transition-new(page) {
+  height: 100%;
+  object-fit: none;
+  object-position: top left;
+  mix-blend-mode: normal;
+}
+::view-transition-old(page) {
+  animation: depart 80ms ease-out both;
+}
+::view-transition-new(page) {
+  animation: arrive 155ms 50ms cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+/* Updating the filters should not move the form under the pointer. */
+:root:has(.vehicle-market) {
+  --exit-offset: 0px;
+  --entry-offset: 0px;
+}
+@keyframes depart {
+  to {
+    opacity: 0;
+    transform: translateX(var(--exit-offset, -10px));
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(var(--entry-offset, 14px));
+  }
+}
+
+.pending-view {
+  min-width: 0;
+}
+.placeholder {
+  display: block;
+  border-radius: 6px;
+  background: #dce6f2;
+  height: 0.86rem;
+}
+.placeholder-stack,
+.placeholder-lines {
+  display: grid;
+  gap: clamp(16px, 2vw, 26px);
+  min-width: 0;
+  align-content: start;
+}
+.placeholder-lines {
+  gap: 13px;
+  max-width: 65ch;
+}
+.placeholder-lines > :last-child {
+  width: 66%;
+}
+.placeholder-title,
+.placeholder-headline,
+.placeholder-subtitle {
+  background: #c2d4e9;
+  height: clamp(32px, 3.7vw, 54px);
+  width: min(92%, 540px);
+}
+.placeholder-subtitle {
+  width: min(70%, 340px);
+  height: 28px;
+}
+.placeholder-label {
+  width: min(50%, 178px);
+  height: 0.75rem;
+}
+.placeholder-field {
+  height: 48px;
+  margin-block-start: 10px;
+}
+.placeholder-actions {
+  display: flex;
+  gap: 12px;
+}
+.placeholder-button {
+  height: 48px;
+  width: min(46%, 182px);
+  border-radius: 999px;
+  background: #bdd5ee;
+}
+.placeholder-actions > :last-child {
+  background: #e6edf6;
+}
+.placeholder-photo {
+  aspect-ratio: 1.3;
+  height: auto;
+  border-radius: 14px;
+}
+.placeholder.vehicle-image {
+  height: 190px;
+  border-radius: 14px;
+}
+.placeholder-copy {
+  position: relative;
+  z-index: 1;
+  width: min(48%, 570px);
+}
+.placeholder-headline {
+  width: 96%;
+  height: clamp(36px, 4.65vw, 74px);
+}
+.placeholder-headline + .placeholder-headline {
+  margin-top: 14px;
+  width: 84%;
+}
+:is(.about-hero-grid, .service-index-hero-inner) .placeholder-copy {
+  width: 100%;
+}
+.pending-view .globe-poster {
+  opacity: 0.65;
+}
+/* Reserve the same two title lines, three description lines and action
+   height as the home hero, including its narrower tablet type scale. */
+.hero-content .placeholder-copy {
+  --heading: clamp(3rem, 5.6vw, 5.4rem);
+  --description: clamp(1rem, 1.3vw, 1.18rem);
+  grid-template-rows:
+    19px calc(2.12 * var(--heading)) calc(5.1 * var(--description))
+    50px;
+  align-items: center;
+  gap: 25px;
+}
+.hero-content .placeholder-button {
+  width: min(48%, 201px);
+  height: 50px;
+}
+@media (max-width: 900px) {
+  .placeholder-copy {
+    width: 100%;
+  }
+  .hero-content .placeholder-copy {
+    --heading: 5.7vw;
+    width: 49%;
+  }
+  .hero-content .placeholder-button {
+    width: min(48%, 187px);
+  }
+}
+@media (max-width: 700px) {
+  .hero-content .placeholder-copy {
+    --heading: clamp(2rem, 10.75vw, 3.7rem);
+    grid-template-rows: 17px calc(2.12 * var(--heading)) 4.66rem 46px;
+    width: 100%;
+    gap: 19px;
+  }
+  .hero-content .placeholder-button {
+    width: min(48%, 173px);
+    height: 46px;
+  }
+  .placeholder-headline {
+    height: 9vw;
+  }
+}
+
+/* The header line signals a pending route, independent of download size. */
+body:has(main .pending-view) .header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 3px;
+  background: var(--gold);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:has(main .pending-view) .header::after {
+    animation: route-line 1.35s ease-in-out 0.12s 3 both;
+  }
+  .pending-view > [aria-hidden] {
+    animation: breathe 1.55s ease-in-out 3;
+  }
+  .hero-kicker::before {
+    transform-origin: left;
+    animation: trace-route 0.45s ease-out;
+  }
+  /* A brief introduction on direct visits, also available without JS. */
+  main {
+    animation: first-visit 220ms ease-out;
+  }
+  .hero-globe-wrap:has(canvas) {
+    animation: globe-arrive 0.55s cubic-bezier(0.18, 0.8, 0.22, 1);
+  }
+  .desktop-nav summary svg {
+    transition: transform 0.18s ease;
+  }
+  .header details[open] > :is(.dropdown, nav) {
+    animation: open-menu 0.17s ease-out;
+  }
+  .header .desktop-nav > a,
+  .header .desktop-nav summary {
+    text-decoration: none;
+    background: linear-gradient(var(--gold), var(--gold)) no-repeat left
+      bottom / 0 2px;
+    transition:
+      background-size 0.18s ease-out,
+      color 0.18s;
+    padding-block: 7px;
+  }
+  .header .desktop-nav > a:is(:hover, :focus-visible, [aria-current]),
+  .header .desktop-nav summary:is(:hover, :focus-visible),
+  .header .desktop-nav details:has([aria-current]) summary {
+    background-size: 100% 2px;
+    text-decoration: none;
+  }
+}
+@keyframes first-visit {
+  from {
+    opacity: 0.85;
+    transform: translateY(4px);
+  }
+}
+@keyframes trace-route {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes globe-arrive {
+  from {
+    opacity: 0.64;
+    transform: translateX(14px) scale(0.98);
+  }
+}
+@keyframes open-menu {
+  from {
+    transform: translateY(-5px);
+  }
+}
+@keyframes route-line {
+  0% {
+    transform: scaleX(0);
+  }
+  65%,
+  100% {
+    transform: scaleX(1);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.4;
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.64;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Without scripting, React cannot move streamed HTML into its placeholder.
+   Show only recognised public sections in document order, never arbitrary
+   hidden elements, account panels or staff content. */
+@media (scripting: none) {
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+  /* Match the layer of Tailwind's important [hidden] reset. */
+  @layer base {
+    body
+      > div[hidden]:has(
+        > :is(
+          .hero-home,
+          .service-index-hero,
+          .service-detail-hero,
+          .insights-hero,
+          .about-hero,
+          .contact-section,
+          .vehicle-market,
+          #privacy-policy,
+          [data-public-page],
+          .marketplace-section,
+          .sourcing-section,
+          .vehicle-pagination,
+          [data-public-entry],
+          footer
+        )
+      ) {
+      display: block !important;
+    }
+  }
+  body > footer,
+  body > div[hidden]:has(> footer) {
+    order: 2;
+  }
+  body > div[hidden]:has(> :is(.vehicle-pagination, [data-public-entry])) {
+    width: min(1360px, calc(100% - 40px));
+    margin: 1.5rem auto;
+  }
+  body > div[hidden] > [data-public-entry] {
+    display: block;
+    padding-block: 0.75rem;
+  }
+  main:has(> .pending-view) {
+    min-height: 0;
+  }
+  .pending-view,
+  body:has(main .pending-view) .header::after {
+    display: none;
+  }
+  .text-guide {
+    padding-block: 0.75rem;
+  }
+  .text-guide a {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+}

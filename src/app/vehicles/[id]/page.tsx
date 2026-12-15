@@ -1,3 +1,6 @@
+import { detailGraph, publicMetadata } from "@/lib/discovery";
+import { StructuredData } from "@/components/structured-data";
+import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/site";
@@ -9,7 +12,7 @@ import {
   readSettings,
   type Vehicle,
 } from "@/lib/db";
-async function getVehicle(id: string) {
+const getVehicle = cache(async function getVehicle(id: string) {
   if (!/^[a-f0-9-]{36}$/i.test(id)) return null;
   const { data } =
     (await publicDb()
@@ -19,7 +22,7 @@ async function getVehicle(id: string) {
       .eq("id", id)
       .maybeSingle()) ?? {};
   return data as Vehicle | null;
-}
+});
 export async function generateMetadata({
   params,
 }: {
@@ -28,12 +31,8 @@ export async function generateMetadata({
   const { id } = await params;
   const v = await getVehicle(id);
   return v
-    ? {
-        title: v.year + " " + v.make + " " + v.model,
-        description:
-          "Specifications and availability for this vehicle listing.",
-        alternates: { canonical: "/vehicles/" + id },
-      }
+    ? publicMetadata("/vehicles/" + id, [v.year, v.make, v.model].join(" "),
+       [v.transmission,v.fuel,v.mileage.toLocaleString("en-ZA")+" km",v.availability,currency(v.price,v.currency)].join(" · "))
     : {};
 }
 export default async function VehiclePage({
@@ -50,12 +49,15 @@ export default async function VehiclePage({
   ]);
   return (
     <>
+      <StructuredData graph={detailGraph("Vehicle marketplace",[v.year,v.make,v.model].join(" "),"/vehicles/"+id,{
+        "@type":"Vehicle",brand:{"@type":"Brand",name:v.make},model:v.model, fuelType:v.fuel,vehicleTransmission:v.transmission, mileageFromOdometer:{"@type":"QuantitativeValue",value:v.mileage,unitCode:"KMT"}
+      })} />
       <PageIntro
         label={v.availability}
         title={v.year + " " + v.make + " " + v.model}
         description={currency(v.price, v.currency)}
       />
-      <section className="section">
+      <section className="section" data-public-page="">
         <div className="shell stack">
           <div className="split">
             <div className="stack">
