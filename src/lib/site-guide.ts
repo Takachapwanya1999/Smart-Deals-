@@ -97,6 +97,8 @@ export function fullGuide(
     ["email", "Email"],
     ["phone", "Mobile"],
     ["whatsapp", "WhatsApp"],
+    ["facebook", "Facebook"],
+    ["tiktok", "TikTok"],
     ["address", "Office"],
     ["hours", "Opening hours"],
   ]) {

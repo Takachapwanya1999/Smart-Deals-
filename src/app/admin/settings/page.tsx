@@ -13,6 +13,7 @@ const settings = [
   ["map", "Google Maps link"],
   ["linkedin", "LinkedIn link"],
   ["facebook", "Facebook link"],
+  ["tiktok", "TikTok link"],
 ];
 function ContentForm({
   item,

@@ -110,6 +110,7 @@ export async function saveSettings(form: FormData) {
     "map",
     "linkedin",
     "facebook",
+    "tiktok",
   ];
   const rows = keys.map((key) => ({ key, value: input(form, key) }));
   const valid = rows.every(
@@ -120,7 +121,7 @@ export async function saveSettings(form: FormData) {
           ? z.email().safeParse(value).success
           : ["phone", "whatsapp"].includes(key)
             ? /^\+?[\d ().-]{6,30}$/.test(value)
-            : ["map", "linkedin", "facebook"].includes(key)
+            : ["map", "linkedin", "facebook", "tiktok"].includes(key)
               ? url(value)
               : true)),
   );

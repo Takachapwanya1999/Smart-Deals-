@@ -175,12 +175,12 @@ export const readSettings = cache(async () => {
       "map",
       "linkedin",
       "facebook",
+      "tiktok",
     ]);
   const data = result?.data;
   const settings = Object.fromEntries(
     (data ?? []).map((row) => [row.key, row.value]),
   ) as Record<string, string>;
-  if (!settings.phone?.trim()) settings.phone = "+27818480896";
   const email = process.env.PUBLIC_CONTACT_EMAIL?.trim();
   const whatsapp = process.env.PUBLIC_CONTACT_WHATSAPP?.replace(/\D/g, "");
   if (
@@ -189,7 +189,10 @@ export const readSettings = cache(async () => {
     /^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(email)
   )
     settings.email = email;
-  if (!settings.whatsapp && whatsapp && /^[1-9]\d{6,14}$/.test(whatsapp))
-    settings.whatsapp = whatsapp;
+  if (!settings.whatsapp?.trim())
+    settings.whatsapp =
+      whatsapp && /^[1-9]\d{6,14}$/.test(whatsapp)
+        ? "+" + whatsapp
+        : "+27818480896";
   return settings;
 });

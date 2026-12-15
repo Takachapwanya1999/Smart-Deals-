@@ -115,6 +115,13 @@ export async function Footer() {
           {settings.phone && (
             <a href={"tel:" + settings.phone}>{settings.phone}</a>
           )}
+          {whatsapp && (
+            <a href={"https://wa.me/" + whatsapp}>
+              WhatsApp {settings.whatsapp}
+            </a>
+          )}
+          {settings.facebook && <a href={settings.facebook}>Facebook</a>}
+          {settings.tiktok && <a href={settings.tiktok}>TikTok</a>}
         </div>
       </div>
       <div className="shell footer-bottom">

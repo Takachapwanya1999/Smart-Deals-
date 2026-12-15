@@ -52,8 +52,8 @@ export default async function Contact() {
     ...(settings.whatsapp
       ? [
           {
-            label: "WhatsApp Business",
-            value: "Message us on WhatsApp",
+            label: "WhatsApp",
+            value: settings.whatsapp,
             href: `https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`,
             icon: MessageCircle,
           },
@@ -127,6 +127,11 @@ export default async function Contact() {
               {settings.facebook && (
                 <a href={settings.facebook}>
                   Facebook <ArrowRight size={14} />
+                </a>
+              )}
+              {settings.tiktok && (
+                <a href={settings.tiktok}>
+                  TikTok <ArrowRight size={14} />
                 </a>
               )}
             </div>
