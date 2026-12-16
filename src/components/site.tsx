@@ -7,6 +7,7 @@ import { serviceCardImages } from "@/lib/service-images";
 import { configured, readSettings } from "@/lib/db";
 import { Navigation } from "@/components/mobile-menu";
 import { SocialLinks } from "@/components/social-links";
+import { officeLinks } from "@/lib/office";
 const nav = [
   ["Vehicles", "/vehicles"],
   ["Guides", "/insights"],
@@ -84,6 +85,17 @@ export async function Footer() {
         <div>
           <Logo footer />
           <p>{company.slogan}</p>
+          <a
+            href={officeLinks(settings.address).directions}
+            className="footer-office"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {settings.address}
+            <strong>
+              View map and directions <ArrowRight size={15} />
+            </strong>
+          </a>
         </div>
         <div>
           <h2>Our divisions</h2>

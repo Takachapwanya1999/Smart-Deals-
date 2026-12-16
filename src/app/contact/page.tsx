@@ -7,6 +7,7 @@ import {
   Clock3,
   Mail,
   MapPin,
+  Navigation,
   Smartphone,
   MessageCircle,
 } from "lucide-react";
@@ -14,6 +15,7 @@ import { PageIntro } from "@/components/site";
 import { Intake } from "@/components/intake";
 import { readSettings, intakeAvailable } from "@/lib/db";
 import { services } from "@/lib/catalogue";
+import { officeAddress, officeLinks } from "@/lib/office";
 
 export const metadata = publicMetadata(
   "/contact",
@@ -24,11 +26,7 @@ export const metadata = publicMetadata(
 export default async function Contact() {
   const settings = await readSettings();
   const online = intakeAvailable();
-  const embed =
-    settings.address &&
-    /^https:\/\/www\.google\.com\/maps\/embed\?/.test(settings.map ?? "")
-      ? settings.map
-      : undefined;
+  const office = officeLinks(settings.address, settings.map);
   const channels = [
     ...(settings.email
       ? [
@@ -97,28 +95,14 @@ export default async function Contact() {
                 <span>{settings.hours}</span>
               </p>
             )}
-            {settings.address && (
-              <p className="contact-detail">
-                <MapPin size={17} />
-                <span>{settings.address}</span>
-              </p>
-            )}
-            {settings.map && (
-              <a className="text-link" href={settings.map}>
-                View office location <ArrowRight size={15} />
-              </a>
-            )}
-            {embed && (
-              <iframe
-                className="contact-map"
-                title="Smart Deals Global office location"
-                src={embed}
-                loading="lazy"
-                width="100%"
-                height="260"
-                referrerPolicy="no-referrer"
-              />
-            )}
+            <a className="contact-detail text-link" href="#office">
+              <MapPin size={18} aria-hidden="true" />
+              <span>
+                {settings.address}
+                <br />
+                View map and directions
+              </span>
+            </a>
             <SocialLinks settings={settings} />
             {settings.linkedin && (
               <div className="contact-social-links">
@@ -142,6 +126,65 @@ export default async function Contact() {
             )}
           </div>
         </div>
+      </section>
+      <section
+        id="office"
+        className="shell office-visit"
+        aria-labelledby="office-title"
+      >
+        <div>
+          <h2 id="office-title">Visit Smart Deals</h2>
+          <address>
+            {settings.address === officeAddress ? (
+              <>
+                <strong>Corporate 66 Office Park</strong>
+                <br />
+                269 Von Willich Avenue
+                <br />
+                Die Hoewes, Centurion, South Africa
+              </>
+            ) : (
+              settings.address
+            )}
+          </address>
+          <p>Visits are by appointment. Please contact us before travelling.</p>
+          <div className="actions">
+            <a
+              className="button gold"
+              href={office.directions}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Navigation size={17} aria-hidden="true" /> Get directions in
+              Google Maps
+            </a>
+            {office.waze && (
+              <a
+                className="text-link"
+                href={office.waze}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in Waze <ArrowRight size={16} />
+              </a>
+            )}
+            {office.location && (
+              <a className="text-link" href={office.location}>
+                View location
+              </a>
+            )}
+          </div>
+        </div>
+        <iframe
+          className="contact-map"
+          title="Map to the Smart Deals office"
+          src={office.embed}
+          loading="lazy"
+          width="100%"
+          height="360"
+          referrerPolicy="no-referrer"
+          allowFullScreen
+        />
       </section>
       <section className="section soft contact-service-links">
         <div className="shell">

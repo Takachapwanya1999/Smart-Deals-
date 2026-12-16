@@ -1,4 +1,5 @@
 import "server-only";
+import { officeAddress } from "./office";
 import { socialProfiles } from "./social";
 import { createClient } from "@supabase/supabase-js";
 import { connection } from "next/server";
@@ -182,6 +183,7 @@ export const readSettings = cache(async () => {
     (data ?? []).map((row) => [row.key, row.value]),
   ) as Record<string, string>;
   const email = process.env.PUBLIC_CONTACT_EMAIL?.trim();
+  settings.address = settings.address?.trim() || officeAddress;
   const whatsapp = process.env.PUBLIC_CONTACT_WHATSAPP?.replace(/\D/g, "");
   if (!settings.email?.trim())
     settings.email =

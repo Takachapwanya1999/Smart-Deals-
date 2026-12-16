@@ -1032,10 +1032,25 @@ summary::-webkit-details-marker {
 .contact-detail svg {
   flex: none;
 }
-.contact-map {
-  margin-top: 20px;
-  border: 0;
-  border-radius: 10px;
+.office-visit {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  padding-block: clamp(36px, 5vw, 76px);
+  border-top: 1px solid var(--line);
+}
+.office-visit h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); color: var(--navy); }
+.office-visit address { margin-block: 20px 14px; font-style: normal; line-height: 1.7; }
+.office-visit p { color: var(--muted); max-width: 40ch; }
+.office-visit .actions { align-items: center; gap: 16px 24px; }
+.office-visit .button { white-space: normal; text-align: center; }
+.contact-map { display: block; border: 1px solid var(--line); border-radius: 14px; }
+.footer-grid a.footer-office { margin-top: 18px; max-width: 30ch; line-height: 1.6; }
+.footer-office strong { display: flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--blue); }
+@media (max-width: 800px) {
+  .office-visit { grid-template-columns: 1fr; }
+  .contact-map { height: 300px; }
 }
 .contact-social-links {
   display: flex;
