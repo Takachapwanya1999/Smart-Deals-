@@ -25,6 +25,16 @@ function AppIcon({
           </g>
           <circle cx="22.4" cy="9.6" r="1.4" />
         </>
+      ) : platform === "youtube" ? (
+        <>
+          <rect x="1" y="5.5" width="30" height="21" rx="5.5" fill="#f00" />
+          <path d="M13 11.5v9l8-4.5Z" />
+        </>
+      ) : platform === "x" ? (
+        <path
+          fillRule="evenodd"
+          d="M5 5h6.8l5.6 7.5L24 5h2.6l-8 9.1L27.8 27H21l-6.1-8.4L7.5 27H5l8.7-10L5 5Zm3.6 1.8 13.3 18.4h2.3L11 6.8Z"
+        />
       ) : (
         <path d="M17 5h4a6 6 0 0 0 6 6v4a10 10 0 0 1-6-2v7a7 7 0 1 1-8-6.93v4.1A3 3 0 1 0 17 20Z" />
       )}

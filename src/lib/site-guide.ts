@@ -1,3 +1,4 @@
+import { socialProfiles } from "./social";
 import {
   company,
   services,
@@ -97,9 +98,7 @@ export function fullGuide(
     ["email", "Email"],
     ["phone", "Mobile"],
     ["whatsapp", "WhatsApp"],
-    ["facebook", "Facebook"],
-    ["tiktok", "TikTok"],
-    ["instagram", "Instagram"],
+    ...socialProfiles.map(({ key, name }) => [key, name]),
     ["address", "Office"],
     ["hours", "Opening hours"],
   ]) {

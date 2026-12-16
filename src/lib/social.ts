@@ -14,6 +14,16 @@ export const socialProfiles = [
     name: "Instagram",
     url: "https://www.instagram.com/Smartdeals55/",
   },
+  {
+    key: "youtube",
+    name: "YouTube",
+    url: "https://youtube.com/@smartdealsglobal-k9c",
+  },
+  {
+    key: "x",
+    name: "X",
+    url: "https://x.com/SmartDealsb3g",
+  },
 ] as const;
 
 export function socialHandle(href: string) {

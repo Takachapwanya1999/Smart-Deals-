@@ -52,6 +52,10 @@ nav.links a:focus-visible {
     #515bd4
   );
 }
+.links .youtube {
+  border-radius: 0;
+}
+.x,
 .tiktok {
   background: #000;
 }
