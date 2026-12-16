@@ -29,6 +29,8 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     "/portal/:path*",
+    "/quote",
+    "/contact",
     "/admin/:path*",
     "/track",
     "/api/enquiries",

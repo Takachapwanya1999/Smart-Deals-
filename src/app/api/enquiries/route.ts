@@ -132,5 +132,8 @@ export async function POST(request: Request) {
           .eq("audience", mail.audience);
     }),
   );
-  return Response.json({ reference: data.reference }, { status: 201 });
+  return Response.json(
+    { reference: data.reference, linked: Boolean(userId) },
+    { status: 201 },
+  );
 }

@@ -2,7 +2,7 @@ import { publicMetadata } from "@/lib/discovery";
 import { intakeAvailable } from "@/lib/db";
 import { EnquiryOptions } from "@/components/enquiry-options";
 import { PageIntro } from "@/components/site";
-import { Intake } from "@/components/intake";
+import { EnquiryForm } from "@/components/enquiry-form";
 export const metadata = publicMetadata(
   "/quote",
   "Start a Service Enquiry",
@@ -32,7 +32,7 @@ export default async function Quote({
       <section className="section" data-public-page="">
         <div className="shell prose">
           {online ? (
-            <Intake initial={division} vehicle={vehicle} />
+            <EnquiryForm initial={division} vehicle={vehicle} />
           ) : (
             <EnquiryOptions division={division} vehicle={vehicle} />
           )}

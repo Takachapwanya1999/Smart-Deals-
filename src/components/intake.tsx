@@ -1,5 +1,6 @@
 "use client";
-import { useId, useState } from "react";
+import { useId, useState, useRef, useEffect } from "react";
+import Link from "next/link";
 import Script from "next/script";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -69,10 +70,36 @@ export function Input({ field, value }: { field: Field; value?: string }) {
     </label>
   );
 }
+type Verification = {
+  render: (
+    element: HTMLElement,
+    options: {
+      sitekey: string;
+      action: string;
+      size: string;
+      callback: () => void;
+      "expired-callback": () => void;
+      "error-callback": () => void;
+    },
+  ) => string;
+  remove: (id: string) => void;
+};
+function verification() {
+  return (window as Window & { turnstile?: Verification }).turnstile;
+}
+
 export function Intake({
+  captcha,
+  email,
+  fullName,
+  phone,
   initial = "",
   vehicle = "",
 }: {
+  captcha?: string;
+  email?: string;
+  fullName?: string;
+  phone?: string;
   initial?: string;
   vehicle?: string;
 }) {
@@ -82,11 +109,37 @@ export function Intake({
       : "",
   );
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ reference?: string; error?: string }>(
-    {},
-  );
+  const [result, setResult] = useState<{
+    reference?: string;
+    linked?: boolean;
+    error?: string;
+  }>({});
   const service = services.find((s) => s.id === division);
-  const captcha = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const container = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [check, setCheck] = useState<"waiting" | "passed" | "failed">(
+    "waiting",
+  );
+  useEffect(() => {
+    const widget = verification();
+    if (!captcha || !ready || !widget || !container.current || result.reference)
+      return;
+    const id = widget.render(container.current, {
+      sitekey: captcha,
+      action: "enquiry",
+      size: "flexible",
+      callback: () => setCheck("passed"),
+      "expired-callback": () => setCheck("waiting"),
+      "error-callback": () => setCheck("failed"),
+    });
+    return () => widget.remove(id);
+  }, [captcha, ready, attempt, result.reference]);
+
+  function retryVerification() {
+    setCheck("waiting");
+    setAttempt((n) => n + 1);
+  }
   return (
     <form
       className="form panel"
@@ -95,7 +148,7 @@ export function Intake({
       aria-busy={busy}
       onSubmit={async (event) => {
         event.preventDefault();
-        if (busy) return;
+        if (busy || (captcha && check !== "passed")) return;
         const form = new FormData(event.currentTarget);
         const value = (key: string) => String(form.get(key) ?? "");
         setBusy(true);
@@ -125,15 +178,9 @@ export function Intake({
           if (!result?.error && !result?.reference)
             throw new Error("Missing enquiry result");
           setResult(result);
-          if (!response.ok && captcha)
-            (
-              window as Window & { turnstile?: { reset: () => void } }
-            ).turnstile?.reset();
+          if (!response.ok && captcha) retryVerification();
         } catch {
-          if (captcha)
-            (
-              window as Window & { turnstile?: { reset: () => void } }
-            ).turnstile?.reset();
+          if (captcha) retryVerification();
           setResult({
             error:
               "We couldn’t confirm submission. Check for a confirmation email before trying again.",
@@ -148,8 +195,14 @@ export function Intake({
           <b>Enquiry received</b>
           <p>
             Your reference is <strong>{result.reference}</strong>. Keep it for
-            your records and to link the enquiry to your client portal account.
+            your records.
           </p>
+          <Link className="text-link" href="/portal">
+            {result.linked
+              ? "View your enquiries"
+              : "Sign in to link this enquiry"}{" "}
+            <ArrowRight size={16} />
+          </Link>
         </div>
       ) : (
         <>
@@ -175,11 +228,16 @@ export function Intake({
             </select>
           </label>
           <div className="fields">
-            <Input field={{ name: "fullName", label: "Full name" }} />
             <Input
+              value={fullName}
+              field={{ name: "fullName", label: "Full name" }}
+            />
+            <Input
+              value={email}
               field={{ name: "email", label: "Email address", type: "email" }}
             />
             <Input
+              value={phone}
               field={{ name: "phone", label: "Telephone number", type: "tel" }}
             />
             <Input field={{ name: "country", label: "Country of residence" }} />
@@ -226,14 +284,31 @@ export function Intake({
           {captcha && (
             <>
               <Script
-                src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+                src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
                 strategy="afterInteractive"
+                onReady={() => setReady(true)}
+                onError={() => setCheck("failed")}
               />
-              <div
-                className="cf-turnstile"
-                data-sitekey={captcha}
-                data-action="enquiry"
-              />
+              <div ref={container} />
+              {check === "failed" && (
+                <div role="alert" className="notice error">
+                  Verification could not load.{" "}
+                  {ready ? (
+                    <button
+                      type="button"
+                      className="text-link"
+                      onClick={retryVerification}
+                    >
+                      Retry verification
+                    </button>
+                  ) : (
+                    "Reload the page to try again."
+                  )}{" "}
+                  <Link className="text-link" href="/contact">
+                    Contact the team
+                  </Link>
+                </div>
+              )}
             </>
           )}
           {result.error && (
@@ -242,8 +317,13 @@ export function Intake({
             </div>
           )}
           <div>
-            <Button disabled={busy}>
-              {busy ? "Submitting…" : "Submit enquiry"} <ArrowRight size={16} />
+            <Button disabled={busy || (!!captcha && check !== "passed")}>
+              {busy
+                ? "Submitting…"
+                : captcha && check !== "passed"
+                  ? "Awaiting verification"
+                  : "Submit enquiry"}{" "}
+              <ArrowRight size={16} />
             </Button>
           </div>
         </>

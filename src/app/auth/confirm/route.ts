@@ -1,3 +1,4 @@
+import { confirmationPath } from "@/lib/auth-flow";
 import { NextResponse } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { sessionDb } from "@/lib/db";
@@ -19,13 +20,14 @@ export async function GET(request: Request) {
       type: type as EmailOtpType,
     });
     if (!error)
-      return NextResponse.redirect(
-        new URL(type === "recovery" ? "/portal/reset" : "/portal", base),
-      );
+      return NextResponse.redirect(new URL(confirmationPath(type), base));
   }
   if (db && code) {
-    const { error } = await db.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(new URL("/portal/reset", base));
+    const { data, error } = await db.auth.exchangeCodeForSession(code);
+    if (!error) {
+      const flow = "redirectType" in data ? data.redirectType : null;
+      return NextResponse.redirect(new URL(confirmationPath(type, flow), base));
+    }
   }
   return NextResponse.redirect(new URL("/portal?notice=auth-link", base));
 }

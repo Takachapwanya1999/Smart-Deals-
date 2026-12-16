@@ -12,7 +12,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { PageIntro } from "@/components/site";
-import { Intake } from "@/components/intake";
+import { EnquiryForm } from "@/components/enquiry-form";
 import { readSettings, intakeAvailable } from "@/lib/db";
 import { services } from "@/lib/catalogue";
 import { officeAddress, officeLinks } from "@/lib/office";
@@ -119,7 +119,7 @@ export default async function Contact() {
                   <h2>Tell us a little about your plans.</h2>
                   <p>All fields are required unless marked optional.</p>
                 </div>
-                <Intake initial="general" />
+                <EnquiryForm initial="general" />
               </>
             ) : (
               <EnquiryOptions compact />

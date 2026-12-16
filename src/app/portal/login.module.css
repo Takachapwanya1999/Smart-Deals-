@@ -1,100 +1,250 @@
 .scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background:
-    radial-gradient(
-      ellipse 68% 58% at 80% 118%,
-      #0057a8 45%,
-      #71bbed 62%,
-      #fff 63%,
-      transparent 64%
-    ),
-    url("/assets/globe-poster.svg") right 8% center / auto 115% no-repeat,
-    linear-gradient(120deg, white 10%, #dfedfb 64%, #92bfdf);
+    radial-gradient(ellipse at 88% 20%, #42b6da, transparent 54%),
+    linear-gradient(115deg, #061940 10%, #034682 65%, #1584c0);
+  color: white;
+}
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.scene::before {
+  width: 84%;
+  height: 140%;
+  top: -56%;
+  right: -22%;
+  border-radius: 48% 42% 60% 40%;
+  transform: rotate(-30deg);
+  background: radial-gradient(
+    ellipse at 26% 74%,
+    #9ff4ff88,
+    #209bea4d 42%,
+    #00559899
+  );
+  box-shadow:
+    inset 2px -4px 8px #d4ffffcf,
+    inset 28px -30px 65px #0062c2ac,
+    0 14px 70px #02377388;
+  animation: drift 17s ease-in-out infinite alternate;
+}
+.scene::after {
+  width: 145%;
+  height: 88%;
+  left: -21%;
+  bottom: -57%;
+  transform: rotate(-12deg);
+  border-radius: 48% 58% 0 0;
+  background: linear-gradient(172deg, #beeaffab, #087ccb 14%, #002b63 46%);
+  box-shadow:
+    inset 2px 3px 5px #dffaff,
+    inset 0 14px 35px #1f95e6,
+    0 -7px 40px #46cbff46;
+}
+@keyframes drift {
+  to {
+    transform: translate(-5%, 7%) rotate(-24deg);
+    border-radius: 40% 60% 49% 54%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene::before {
+    animation: none;
+  }
 }
 .layout {
   display: grid;
-  grid-template-columns: 1fr minmax(420px, 500px);
+  grid-template-columns: 1fr minmax(390px, 460px);
+  max-width: 1140px;
   align-items: center;
-  gap: 32px;
-  padding-block: clamp(48px, 7vw, 110px);
+  gap: 48px;
+  padding-block: clamp(52px, 6vw, 96px);
+}
+.intro {
+  padding-bottom: 55px;
 }
 .intro p {
-  color: var(--blue);
-  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e4f6ff;
+  font-size: 0.78rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  border-left: 3px solid var(--gold);
-  padding-left: 12px;
+}
+.intro p::before {
+  content: "";
+  width: 36px;
+  height: 3px;
+  background: var(--gold);
 }
 .intro h1 {
-  font-size: clamp(3rem, 5vw, 5rem);
-  line-height: 1.06;
-  max-width: 11ch;
-  margin: 18px 0 0;
-  color: var(--navy);
+  color: white;
+  font-size: clamp(3.25rem, 6vw, 5.6rem);
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  line-height: 1.08;
+  margin: 20px 0;
+}
+.intro span {
+  display: block;
+  max-width: 36ch;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #e4f4ff;
 }
 .glass {
-  z-index: 1;
   min-width: 0;
-  padding: clamp(24px, 3vw, 44px);
+  padding: clamp(26px, 3vw, 40px);
   border-radius: 32px;
-  border: 1px solid white;
-  background: linear-gradient(135deg, #ffffffed, #ffffff91 65%, #ffffffcd);
-  backdrop-filter: blur(17px) saturate(145%);
+  border: 1px solid #ffffffdc;
+  background: linear-gradient(128deg, #fffffff5, #e4f5ffcc 55%, #ffffffc9);
+  backdrop-filter: blur(24px) saturate(155%);
   box-shadow:
-    inset 0 2px 5px white,
-    inset 0 -3px 8px #96bbdc55,
-    0 24px 60px #071d4926;
+    inset 1px 2px 4px #fff,
+    inset -1px -4px 9px #69b5e25c,
+    0 25px 60px #001b424d;
+  color: var(--navy);
 }
 .glass h2 {
-  font-size: 1.55rem;
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
   line-height: 1.2;
-  margin: 0;
-}
-.glass label input {
-  min-width: 0;
-  border-radius: 13px;
-  background: #ffffffbf;
-  border-color: #819ab3;
-  box-shadow: inset 0 2px 4px #071d4910;
-}
-.glass button {
-  flex: 1 0 auto;
-}
-.glass details {
-  margin-top: 24px;
-  border-top: 1px solid #071d4926;
-  padding-top: 18px;
-}
-.glass summary {
-  cursor: pointer;
   color: var(--navy);
-  font-weight: 700;
-  font-size: 0.9rem;
 }
-.glass details form,
-.glass > p + form {
+.glass p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-top: 16px;
+}
+.glass a {
+  color: #004789;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.glass > a {
+  display: inline-block;
   margin-top: 18px;
 }
+.modes {
+  margin-top: 22px;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 999px;
+  background: #173e6621;
+}
+.modes a {
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 12px 4px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #223e60;
+}
+.modes a[aria-current] {
+  background: white;
+  box-shadow: 0 3px 8px #062d5021;
+  color: var(--blue);
+}
+.form {
+  margin-top: 24px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.form label {
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+.passwordRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.passwordRow a {
+  font-size: 0.82rem;
+}
+.control {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-left: 15px;
+  border-radius: 14px;
+  background: #ffffffdb;
+  border: 1px solid #8ca7c1;
+  color: #3a5b78;
+}
+.control:focus-within {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.control input {
+  border: 0;
+  min-width: 0;
+  flex: 1;
+  min-height: 50px;
+  background: transparent;
+  font-size: 16px;
+  color: var(--navy);
+  padding: 0 4px;
+}
+.control input:focus-visible {
+  outline: none;
+}
+.control button {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  min-height: 46px;
+  cursor: pointer;
+}
+.form p {
+  margin-top: 4px;
+}
+.form button[type="submit"] {
+  margin-top: 18px;
+  min-height: 50px;
+  font-size: 1rem;
+}
 @media (max-width: 850px) {
-  .scene {
-    background-position:
-      center,
-      30% 170px,
-      center;
-    background-size: auto, 620px, auto;
-  }
   .layout {
-    grid-template-columns: minmax(0, 500px);
+    grid-template-columns: minmax(0, 460px);
     justify-content: center;
-    padding-block: 36px;
     gap: 24px;
+    padding-block: 38px 58px;
+  }
+  .intro {
+    padding: 0;
   }
   .intro h1 {
-    font-size: clamp(2rem, 7vw, 3rem);
-    max-width: 16ch;
+    font-size: clamp(2.4rem, 8vw, 3.5rem);
+    margin: 10px 0;
   }
-  .glass button {
-    flex-basis: 100%;
+  .intro span {
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+  .scene::before {
+    top: -10%;
+    width: 145%;
+    right: -90%;
+    height: 98%;
+  }
+  .glass {
+    padding: clamp(18px, 5vw, 30px);
+    border-radius: 24px;
+  }
+  .modes a {
+    font-size: 0.81rem;
   }
 }

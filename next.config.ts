@@ -34,7 +34,7 @@ const config: NextConfig = {
         ],
       },
       {
-        source: "/:section(portal|admin|auth|api|track)/:path*",
+        source: "/:section(portal|admin|auth|api|track|quote|contact)/:path*",
         headers: [{ key: "Cache-Control", value: "private, no-store" }],
       },
       {

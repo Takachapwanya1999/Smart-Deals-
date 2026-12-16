@@ -1,9 +1,10 @@
 "use server";
+import { authFailure } from "./auth-flow";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { sessionDb } from "@/lib/db";
-const emailSchema = z.email().max(254);
+const emailSchema = z.string().trim().pipe(z.email().max(254));
 const passwordSchema = z.string().min(12).max(72);
 export async function authenticate(form: FormData) {
   const db = await sessionDb();
@@ -11,36 +12,46 @@ export async function authenticate(form: FormData) {
   const email = emailSchema.safeParse(form.get("email")),
     password = String(form.get("password") ?? ""),
     action = form.get("intent");
-  if (!email.success) redirect("/portal?notice=invalid");
+  if (action !== "reset" && action !== "signin" && action !== "signup")
+    redirect("/portal?notice=invalid");
+  const fail = (reason: string): never =>
+    redirect("/portal?mode=" + action + "&notice=" + reason);
+  if (!email.success) return fail("invalid");
   const base =
-    process.env.NEXT_PUBLIC_SITE_URL ??
+    process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.NODE_ENV === "development"
-      ? "http://localhost:3000"
+      ? "http://127.0.0.1:3000"
       : undefined);
   if (action === "reset") {
-    if (!base) redirect("/portal?notice=unavailable");
-    await db.auth.resetPasswordForEmail(email.data, {
-      redirectTo: new URL("/auth/confirm", base).href,
+    if (!base) return fail("unavailable");
+    const { error } = await db.auth.resetPasswordForEmail(email.data, {
+      redirectTo: new URL("/auth/confirm?type=recovery", base).href,
     });
+    if (error) return fail(authFailure(error.code, error.status));
     redirect("/portal?notice=reset");
   }
-  if (!passwordSchema.safeParse(password).success)
-    redirect("/portal?notice=invalid");
   if (action === "signup") {
-    if (!base) redirect("/portal?notice=unavailable");
-    const { error } = await db.auth.signUp({
+    if (!passwordSchema.safeParse(password).success)
+      return fail("weak-password");
+    if (!base) return fail("unavailable");
+    const { data, error } = await db.auth.signUp({
       email: email.data,
       password,
       options: { emailRedirectTo: new URL("/auth/confirm", base).href },
     });
-    if (error) redirect("/portal?notice=signup-error");
-    redirect("/portal?notice=signup");
+    if (error) {
+      const reason = authFailure(error.code, error.status);
+      return fail(reason === "invalid" ? "signup-error" : reason);
+    }
+    redirect(data.session ? "/portal" : "/portal?notice=signup");
   }
+  // Existing accounts may predate the current registration password policy.
+  if (!password || password.length > 1024) return fail("invalid");
   const { error } = await db.auth.signInWithPassword({
     email: email.data,
     password,
   });
-  if (error) redirect("/portal?notice=invalid");
+  if (error) return fail(authFailure(error.code, error.status));
   redirect("/portal");
 }
 export async function signOut() {

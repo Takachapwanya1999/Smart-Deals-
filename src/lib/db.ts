@@ -45,12 +45,18 @@ export async function sessionDb() {
     },
   });
 }
+export function turnstileSiteKey() {
+  return (
+    process.env.TURNSTILE_SITE_KEY || process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+  );
+}
+
 export function intakeAvailable() {
   return canAcceptEnquiries({
     url: process.env.NEXT_PUBLIC_SUPABASE_URL,
     serviceKey: process.env.SUPABASE_SECRET_KEY,
     rateSecret: process.env.INTAKE_RATE_SECRET,
-    siteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+    siteKey: turnstileSiteKey(),
     captchaSecret: process.env.TURNSTILE_SECRET_KEY,
     production: process.env.NODE_ENV === "production",
   });
