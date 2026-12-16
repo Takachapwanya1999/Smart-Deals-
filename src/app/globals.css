@@ -1235,6 +1235,12 @@ footer {
   grid-template-columns: 1.2fr 1fr 1fr 1fr;
   gap: 20px;
 }
+@media (max-width: 520px) {
+  .footer-grid > :first-child,
+  .footer-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}
 .footer-grid h2 {
   font-size: 1rem;
   color: white;
@@ -1245,6 +1251,7 @@ footer {
   display: block;
   font-size: 0.85rem;
   margin-top: 5px;
+  overflow-wrap: anywhere;
 }
 .footer-brand {
   width: fit-content;

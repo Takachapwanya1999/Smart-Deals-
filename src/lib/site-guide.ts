@@ -99,6 +99,7 @@ export function fullGuide(
     ["whatsapp", "WhatsApp"],
     ["facebook", "Facebook"],
     ["tiktok", "TikTok"],
+    ["instagram", "Instagram"],
     ["address", "Office"],
     ["hours", "Opening hours"],
   ]) {

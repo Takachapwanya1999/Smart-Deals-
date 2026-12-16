@@ -14,6 +14,7 @@ const settings = [
   ["linkedin", "LinkedIn link"],
   ["facebook", "Facebook link"],
   ["tiktok", "TikTok link"],
+  ["instagram", "Instagram link"],
 ];
 function ContentForm({
   item,
@@ -72,6 +73,9 @@ export default async function Settings({
         <p className="notice error">Contact settings could not be loaded.</p>
       ) : (
         <form action={saveSettings} className="panel form">
+          {map.instagram && (
+            <input type="hidden" name="hadInstagram" value="yes" />
+          )}
           <div className="fields">
             {settings.map(([name, label]) => (
               <Input

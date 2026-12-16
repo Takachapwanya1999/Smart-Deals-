@@ -1,4 +1,5 @@
 import "server-only";
+import { socialProfiles } from "./social";
 import { createClient } from "@supabase/supabase-js";
 import { connection } from "next/server";
 import { canAcceptEnquiries } from "./enquiry-availability";
@@ -174,8 +175,7 @@ export const readSettings = cache(async () => {
       "hours",
       "map",
       "linkedin",
-      "facebook",
-      "tiktok",
+      ...socialProfiles.map(({ key }) => key),
     ]);
   const data = result?.data;
   const settings = Object.fromEntries(
@@ -183,16 +183,18 @@ export const readSettings = cache(async () => {
   ) as Record<string, string>;
   const email = process.env.PUBLIC_CONTACT_EMAIL?.trim();
   const whatsapp = process.env.PUBLIC_CONTACT_WHATSAPP?.replace(/\D/g, "");
-  if (
-    !settings.email &&
-    email &&
-    /^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(email)
-  )
-    settings.email = email;
+  if (!settings.email?.trim())
+    settings.email =
+      email && /^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(email)
+        ? email
+        : "smartdealsglobal55@gmail.com";
   if (!settings.whatsapp?.trim())
     settings.whatsapp =
       whatsapp && /^[1-9]\d{6,14}$/.test(whatsapp)
         ? "+" + whatsapp
         : "+27818480896";
+  for (const { key, url } of socialProfiles) {
+    if (!settings[key]?.trim()) settings[key] = url;
+  }
   return settings;
 });

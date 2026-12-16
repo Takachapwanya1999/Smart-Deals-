@@ -26,6 +26,9 @@ test("migrations protect requests, private documents, vehicle publication and bi
     for (const name of (await readdir("supabase/migrations")).sort())
       await db.exec(await readFile("supabase/migrations/" + name, "utf8"));
     await db.exec(
+      "insert into public.settings(key, value) values ('instagram', 'https://www.instagram.com/Smartdeals55/')",
+    );
+    await db.exec(
       `insert into public.staff values ('${consultant}','logistics_officer'),('${finance}','finance_officer'),('${wrongDivision}','travel_consultant');`,
     );
     async function become(role: string, user = "") {

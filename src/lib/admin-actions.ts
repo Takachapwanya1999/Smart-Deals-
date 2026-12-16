@@ -112,6 +112,9 @@ export async function saveSettings(form: FormData) {
     "facebook",
     "tiktok",
   ];
+  // Avoid writing the new key on older deployments until the field is used.
+  if (input(form, "instagram") || form.has("hadInstagram"))
+    keys.push("instagram");
   const rows = keys.map((key) => ({ key, value: input(form, key) }));
   const valid = rows.every(
     ({ key, value }) =>
@@ -121,7 +124,9 @@ export async function saveSettings(form: FormData) {
           ? z.email().safeParse(value).success
           : ["phone", "whatsapp"].includes(key)
             ? /^\+?[\d ().-]{6,30}$/.test(value)
-            : ["map", "linkedin", "facebook", "tiktok"].includes(key)
+            : ["map", "linkedin", "facebook", "tiktok", "instagram"].includes(
+                  key,
+                )
               ? url(value)
               : true)),
   );

@@ -6,6 +6,7 @@ import { company, services } from "@/lib/catalogue";
 import { serviceCardImages } from "@/lib/service-images";
 import { configured, readSettings } from "@/lib/db";
 import { Navigation } from "@/components/mobile-menu";
+import { SocialLinks } from "@/components/social-links";
 const nav = [
   ["Vehicles", "/vehicles"],
   ["Guides", "/insights"],
@@ -120,8 +121,7 @@ export async function Footer() {
               WhatsApp {settings.whatsapp}
             </a>
           )}
-          {settings.facebook && <a href={settings.facebook}>Facebook</a>}
-          {settings.tiktok && <a href={settings.tiktok}>TikTok</a>}
+          <SocialLinks settings={settings} />
         </div>
       </div>
       <div className="shell footer-bottom">

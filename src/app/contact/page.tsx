@@ -1,5 +1,6 @@
 import { publicMetadata } from "@/lib/discovery";
 import { EnquiryOptions } from "@/components/enquiry-options";
+import { SocialLinks } from "@/components/social-links";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -118,23 +119,14 @@ export default async function Contact() {
                 referrerPolicy="no-referrer"
               />
             )}
-            <div className="contact-social-links">
-              {settings.linkedin && (
+            <SocialLinks settings={settings} />
+            {settings.linkedin && (
+              <div className="contact-social-links">
                 <a href={settings.linkedin}>
                   LinkedIn <ArrowRight size={14} />
                 </a>
-              )}
-              {settings.facebook && (
-                <a href={settings.facebook}>
-                  Facebook <ArrowRight size={14} />
-                </a>
-              )}
-              {settings.tiktok && (
-                <a href={settings.tiktok}>
-                  TikTok <ArrowRight size={14} />
-                </a>
-              )}
-            </div>
+              </div>
+            )}
           </aside>
           <div className="contact-form-wrap">
             {online ? (

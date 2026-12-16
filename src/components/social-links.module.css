@@ -1,0 +1,60 @@
+.links {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+nav.links a[href]:any-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 750;
+  line-height: 1.35;
+  color: var(--navy);
+  border-radius: 6px;
+}
+
+.links small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.links a:hover small {
+  color: var(--blue);
+  text-decoration: underline;
+}
+nav.links a:focus-visible {
+  outline-color: var(--blue);
+}
+.links svg {
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+.links .facebook {
+  background: #0866ff;
+  border-radius: 50%;
+}
+.instagram {
+  background: radial-gradient(
+    circle at 28% 103%,
+    #ffdb55 4%,
+    #ff543e 34%,
+    #dc1676 58%,
+    #8134af 80%,
+    #515bd4
+  );
+}
+.tiktok {
+  background: #000;
+}
+.tiktok path {
+  filter: drop-shadow(-1px -1px #25f4ee) drop-shadow(1px 1px #fe2c55);
+}
