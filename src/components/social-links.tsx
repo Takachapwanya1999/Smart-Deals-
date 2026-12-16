@@ -49,7 +49,9 @@ export function SocialLinks({
             <AppIcon platform={key} />
             <span>
               {name}
-              <small>{socialHandle(href)}</small>
+              <small>
+                {key === "facebook" ? "Smart Deals" : socialHandle(href)}
+              </small>
             </span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>

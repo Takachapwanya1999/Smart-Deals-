@@ -7,7 +7,7 @@ export const socialProfiles = [
   {
     key: "facebook",
     name: "Facebook",
-    url: "https://www.facebook.com/Smartdeals",
+    url: "https://www.facebook.com/people/Smart-Deals/pfbid09PmJ7qqg5NtLNzmY3e3mk3qiiWBNhc623a9QZuwHSCc9uN31xhHszusL3hqfiCz4l/",
   },
   {
     key: "instagram",
