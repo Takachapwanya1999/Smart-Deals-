@@ -22,7 +22,7 @@ export const socialProfiles = [
   {
     key: "x",
     name: "X",
-    url: "https://x.com/SmartDealsb3g",
+    url: "https://x.com/SmartDealsyb3g",
   },
 ] as const;
 
