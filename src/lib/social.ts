@@ -12,7 +12,7 @@ export const socialProfiles = [
   {
     key: "instagram",
     name: "Instagram",
-    url: "https://www.instagram.com/Smartdeals55/",
+    url: "https://www.instagram.com/smartdealsglobal55/",
   },
   {
     key: "youtube",
