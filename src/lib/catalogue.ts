@@ -239,6 +239,11 @@ export const company = {
   description:
     "Smart Deals Global helps people and businesses plan relocations, arrange travel, source vehicles, move freight and manage imports and exports.",
   slogan: "Moving People. Moving Goods. Moving Opportunities.",
+  registrationNumber: "2026/915101/07",
+  taxReferenceNumber: "9394822234",
+  address:
+    "269 Von Willich, 66 Corporate Park Office, Centurion, Gauteng, South Africa",
+  founder: "Antony Muzambi",
 };
 export const stages = [
   "Request Received",

@@ -93,6 +93,14 @@ export const homeGraph = [
     description: company.description,
     slogan: company.slogan,
     logo: absolute("/assets/wordmark.webp"),
+    taxID: company.taxReferenceNumber,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "269 Von Willich, 66 Corporate Park Office",
+      addressLocality: "Centurion",
+      addressRegion: "Gauteng",
+      addressCountry: "ZA",
+    },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Smart Deals Global services",

@@ -1,7 +1,13 @@
 import { publicMetadata } from "@/lib/discovery";
 import Image from "next/image";
-import { ArrowDownRight, ArrowRight } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowRight,
+  Download,
+  ExternalLink,
+} from "lucide-react";
 import { ServiceCards } from "@/components/site";
+import { company } from "@/lib/catalogue";
 
 export const metadata = publicMetadata(
   "/about",
@@ -34,6 +40,14 @@ export default function About() {
               </a>
               <a className="button button-outline-light" href="/quote">
                 Start an enquiry
+              </a>
+              <a
+                className="button button-outline-light"
+                href="/documents/Smart-Deals-Global-Company-Profile.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View company profile <ExternalLink size={16} />
               </a>
             </div>
           </div>
@@ -90,6 +104,46 @@ export default function About() {
               <li key={value}>{value}</li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section
+        className="section about-registration-section"
+        aria-labelledby="company-details-title"
+      >
+        <div className="shell about-registration">
+          <div className="about-registration-heading">
+            <h2 id="company-details-title">Company details</h2>
+          </div>
+          <dl>
+            <div>
+              <dt>Registered name</dt>
+              <dd>{company.name}</dd>
+            </div>
+            <div>
+              <dt>CIPC registration</dt>
+              <dd>{company.registrationNumber}</dd>
+            </div>
+            <div>
+              <dt>SARS tax reference</dt>
+              <dd>{company.taxReferenceNumber}</dd>
+            </div>
+            <div>
+              <dt>Business address</dt>
+              <dd>{company.address}</dd>
+            </div>
+            <div>
+              <dt>Founder &amp; General Manager</dt>
+              <dd>{company.founder}</dd>
+            </div>
+          </dl>
+          <a
+            className="button gold"
+            href="/documents/Smart-Deals-Global-Company-Profile.pdf"
+            download
+          >
+            <Download size={17} /> Download company profile
+          </a>
         </div>
       </section>
 
